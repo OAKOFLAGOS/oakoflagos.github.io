@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="art/signboard.svg" type="image/svg+xml">
+<meta property="og:title" content="Oluwatobiloba Kugblenu">
+<meta property="og:description" content="Media &amp; Communications | Content Strategist &amp; Designer | Nonprofit Storytelling">
+<meta property="og:image" content="https://oluwatobiloba-kugblenu.pages.dev/i/share-portrait.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://oluwatobiloba-kugblenu.pages.dev/">
+<title>Oluwatobiloba Kugblenu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Media &amp; Communications · Content Strategist &amp; Designer · Nonprofit Storytelling. Lagos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="i/hero-cut.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Ankara Ledger, as a site: a fixed header, full-screen chapters that snap into view,
+   and one carousel pattern used for films, exhibits, documents and designs. */
+:root{
+  --paper:#FFFCF5; --ledger:#FFFFFF; --card:#FFFFFF; --ink:#0E1116; --muted:#3C414D; --line:#E3DDCD;
+  --cobalt:#1B3FA0; --yellow:#F2B705; --coral:#A9431F; --green:#145C3E; --rule:#A9431F;
+  --head:"Unbounded","Arial Black",system-ui,sans-serif; --text:"DM Sans","Segoe UI",system-ui,sans-serif; --data:"IBM Plex Mono",Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1); --bounce:cubic-bezier(.34,1.56,.64,1);
+  --hh:64px; --gut:max(16px,env(safe-area-inset-left,0px)); --chap:#145C3E;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-padding-top:var(--hh);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+p{margin:0;max-width:64ch}
+h1,h2,h3,h4{font-family:var(--head);margin:0;text-wrap:balance;letter-spacing:-.01em;overflow-wrap:break-word}
+h3{font-size:18px;line-height:1.25}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.muted{color:var(--muted)}
+.label{font:600 11px/1.2 var(--data);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:var(--gut)}
+
+/* header: name, chapter chips with a sliding marker, page progress */
+.top{position:fixed;inset:0 0 auto;z-index:20;height:calc(var(--hh) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{height:var(--hh);display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.mono{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 13px/1 var(--head)}
+.brand b{font:600 14px/1.1 var(--head)}
+.chips{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;padding:4px;scroll-behavior:smooth}
+.chips::-webkit-scrollbar{display:none}
+.chips a{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;font:600 13px/1 var(--text);text-decoration:none;color:var(--muted);transition:color .3s}
+.chips a i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chips a.on{color:var(--paper)}
+.chips small{display:none;font:inherit}
+.chips .mark{position:absolute;z-index:0;top:4px;height:36px;border-radius:999px;background:var(--ink);transition:transform .55s var(--bounce),width .55s var(--bounce);width:0}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px}
+.prog b{display:block;height:100%;width:100%;background:var(--chap);transform-origin:left;transform:scaleX(0);transition:background .4s}
+
+/* slides */
+.slide{min-height:100svh;padding:calc(var(--hh) + env(safe-area-inset-top,0px) + 28px) 0 40px;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
+.slide > .wrap{width:100%;min-width:0}
+.reel,.rail,.reel-main > *{min-width:0}
+.kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 12px/1.2 var(--data);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.kick i{width:10px;height:10px;border-radius:3px;background:var(--chap)}
+.kick em{font-style:normal;color:var(--ink)}
+.kick span{margin-left:auto}
+.h2{font-size:clamp(24px,3.4vw,38px);line-height:1.08}
+.sub{margin-top:10px;color:var(--muted);font-size:17px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1}
+.hero .line{font-size:clamp(18px,2vw,22px);margin-top:14px}
+.hero .role{margin-top:12px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:560px}
+.glance div{border-top:3px solid var(--ink);padding-top:8px}
+.glance b{display:block;font:600 20px/1.2 var(--data)}
+.glance span{font-size:13px;color:var(--muted)}
+.stage{position:relative;max-width:400px;width:100%;aspect-ratio:4/5;justify-self:center}
+.stage .block{position:absolute;inset:9% -7% -7% 12%;background:#1B3FA0;border-radius:18px}
+.stage .photo{position:absolute;inset:0 7% 7% 0;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 50px -28px rgba(0,0,0,.55)}
+.stage img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+
+/* buttons: one height, one radius, one icon size */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 14px/1 var(--text);text-decoration:none;cursor:pointer;transition:transform .35s var(--bounce),background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn .ic{width:18px;height:18px}
+.ib{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--bounce),opacity .2s}
+.ib:hover{transform:scale(1.08)}
+.ib:disabled{opacity:.3;cursor:default;transform:none}
+
+/* chapter card */
+.chapter-card{border-radius:20px;padding:26px 28px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center;overflow:hidden}
+.chapter-card h2{font-size:clamp(26px,3.6vw,40px);line-height:1.05}
+.chapter-card p{margin-top:8px;opacity:.95}
+.chapter-card .art{width:150px;height:auto;display:block}
+.cc-green{background:#145C3E}.cc-cobalt{background:#1B3FA0}.cc-coral{background:#A9431F}.cc-yellow{background:#F2B705;color:#111318}
+
+/* text blocks */
+.brief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.brief.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.brief > div{border-top:3px solid var(--ink);padding-top:10px;min-width:0}
+.brief b{display:block;font:600 11px/1.2 var(--data);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.brief p{font-size:15px}
+.brief p + p{margin-top:8px}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.lessons div{background:var(--ledger);border-radius:14px;padding:14px;min-width:0}
+.lessons b{display:block;font:600 14px/1.3 var(--head);margin-bottom:4px}
+.lessons p{font-size:14px}
+
+/* ledger evidence */
+.ledger{background:var(--ledger);border-radius:16px;padding:22px 22px 22px 34px;position:relative;background-image:repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px)}
+.ledger::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--rule)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.figs div{min-width:0}
+/* figures are always ink on the ledger; the yellow mark sits under them, never behind */
+.figs b{display:inline-block;font:600 clamp(20px,2.6vw,28px)/1.15 var(--data);font-variant-numeric:tabular-nums;position:relative;padding-bottom:9px}
+.figs .key b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:3px;background:var(--yellow);transform-origin:left}
+.figs span{display:block;font-size:13px;color:var(--muted)}
+.src{font:500 12px/1.5 var(--data);color:var(--muted);margin-top:14px}
+.quote{border-left:6px solid var(--yellow);padding:4px 0 4px 16px;margin-top:16px}
+.quote p{font-size:17px}
+.quote cite{display:block;font:500 12px/1.5 var(--data);color:var(--muted);font-style:normal;margin-top:6px}
+
+/* rail: the one horizontal carousel */
+.rail-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px;margin-top:16px}
+.rail-track::-webkit-scrollbar{display:none}
+.rail-track > *{flex:0 0 calc(50% - 7px);scroll-snap-align:start;min-width:0}
+.rail.thirds .rail-track > *{flex-basis:calc(33.333% - 10px)}
+.rail-ctl{display:flex;align-items:center;gap:10px;margin-top:6px}
+.rail-count{font:600 13px/1 var(--data);color:var(--muted);min-width:56px;text-align:center}
+.rail-ctl .label{margin-left:auto}
+
+/* hall of fame exhibits */
+.ex{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;border:2px solid var(--ink);border-radius:16px;padding:12px;background:var(--card);align-items:start}
+.ex.trio{grid-template-columns:1fr}
+.media{display:block;border-radius:10px;overflow:hidden;aspect-ratio:9/16;background:#000;position:relative}
+.media > img{width:100%;height:100%;object-fit:cover;display:block}
+.media-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.media-pair{display:grid;gap:6px}
+.ex-body{display:grid;gap:7px;min-width:0}
+.ex h4{font:600 16px/1.25 var(--head)}
+.ex p{font-size:14px}
+.plaque{justify-self:start;font:600 11px/1 var(--data);letter-spacing:.06em;background:#F2B705;color:#111318;border:2px solid #111318;border-radius:6px;padding:4px 7px;transform:rotate(-2deg)}
+.chips-s{display:flex;flex-wrap:wrap;gap:6px}
+.chips-s span{font:600 12px/1 var(--data);background:var(--ledger);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
+.stat{font:500 12px/1.5 var(--data);color:var(--muted)}
+.play{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.play .pbtn,.screen .pbtn{width:52px;height:52px;border-radius:50%;background:#F4F1EA;color:#111318;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);transition:transform .35s var(--bounce)}
+.play:hover .pbtn{transform:scale(1.1)}
+.play .pbtn .ic{fill:currentColor;stroke:none;margin-left:3px}
+.dur{position:absolute;left:8px;bottom:8px;font:600 11px/1 var(--data);background:#111318;color:#F4F1EA;border-radius:6px;padding:4px 6px}
+
+/* page flips (documents, photo posts, logo drafts) */
+.flip{position:relative;aspect-ratio:3/4;perspective:900px}
+.flip.wide{aspect-ratio:16/10}
+.flip.tall{aspect-ratio:9/16}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top;background:#fff;border:1px solid var(--line);border-radius:8px;transform-origin:left center;transition:transform .7s var(--bounce),opacity .5s}
+.flip.tall img{object-fit:cover;border:0;border-radius:0;background:#000}
+.flip img:not(.on){opacity:0;transform:rotateY(-40deg) translateX(-8%)}
+.flip img.on{opacity:1;transform:none}
+.pg{position:absolute;right:6px;bottom:6px;font:600 10px/1 var(--data);background:#111318;color:#F4F1EA;border-radius:6px;padding:4px 6px;white-space:nowrap}
+.doc{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card);display:grid;gap:10px;align-content:start}
+.doc p{font-size:14px}
+
+/* reel: category video player */
+.reel-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tab{height:36px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:transparent;font:600 13px/1 var(--text);cursor:pointer;transition:transform .3s var(--bounce),background .2s,color .2s}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tab:hover{transform:translateY(-2px)}
+.reel-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;margin-top:16px}
+.screen{position:relative;height:min(62svh,600px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.screen .cover{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.screen .cover .ic{fill:currentColor;stroke:none;margin-left:3px}
+.screen.playing .cover{display:none}
+.reel-side{display:grid;gap:16px;align-content:center;min-width:0}
+.reel-ctr{display:grid;gap:10px}
+.reel-info{display:grid;gap:10px;min-width:0}
+.reel-info h3{font-size:clamp(20px,2.4vw,26px)}
+.reel-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.reel-strip::-webkit-scrollbar{display:none}
+.thumb{flex:0 0 64px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#000;cursor:pointer;opacity:.55;transition:opacity .25s,transform .35s var(--bounce),border-color .25s}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb[aria-current="true"]{opacity:1;border-color:var(--yellow);transform:translateY(-4px)}
+.reel-nav{display:flex;align-items:center;gap:10px}
+
+/* brand refresh parts */
+.logo-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}
+.logo-row video{height:min(56svh,520px);aspect-ratio:9/16;border-radius:18px;display:block;background:#000;object-fit:cover}
+.steps{position:relative;aspect-ratio:1;width:min(240px,100%);background:#fff;border:1px solid var(--line);border-radius:16px}
+.steps img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;opacity:0;transform:scale(.85);transition:opacity .4s,transform .6s var(--bounce)}
+.steps img.on{opacity:1;transform:none}
+.grids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:240px;margin-bottom:10px}
+.tiles i{display:block;aspect-ratio:4/5;border-radius:4px;transition:transform .6s var(--bounce)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* design carousels */
+.slides-track img{aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff;width:100%;display:block}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;align-items:center}
+.about .photo{position:relative;aspect-ratio:4/5;max-width:300px}
+.about .photo::before{content:"";position:absolute;inset:8% -6% -6% 10%;background:#145C3E;border-radius:16px}
+.about .photo img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:16px;display:block}
+.timeline{display:grid;gap:10px;margin-top:16px}
+.timeline div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.timeline b{font:600 12px/1.4 var(--data);color:var(--muted)}
+.timeline p{font-size:15px}
+.mail{font:600 clamp(16px,2.4vw,22px)/1.2 var(--data);overflow-wrap:anywhere}
+.bus{width:min(340px,100%);height:auto;display:block;overflow:visible;margin-bottom:18px}
+.bus .wheel{transform-box:fill-box;transform-origin:center}
+footer{padding:18px 0 32px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+dialog{border:0;padding:0;background:transparent;max-width:min(420px,92vw);width:100%}
+dialog::backdrop{background:rgba(8,9,12,.85)}
+dialog video{width:100%;max-height:86svh;border-radius:14px;display:block;background:#000}
+dialog .ib{position:absolute;right:8px;top:8px;z-index:2}
+
+/* tablet */
+@media (max-width:980px){
+  .brief{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rail.thirds .rail-track > *{flex-basis:calc(50% - 7px)}
+  .chips a:has(small) span{display:none}.chips small{display:inline}
+  .chips a{padding:0 11px}
+}
+/* phone */
+@media (max-width:720px){
+  :root{--hh:56px}
+  .brand b{display:none}
+  .chips a span{display:inline}.chips a:has(small) span{display:none}.chips small{display:inline}
+  .chips{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+  .chips a{height:34px;padding:0 11px;font-size:12px}.chips .mark{height:34px}
+  .slide{padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + 18px);padding-bottom:28px}
+  .hero{grid-template-columns:1fr;gap:14px}.stage{max-width:150px;justify-self:start;order:-1}
+  .glance{margin-top:18px}.glance span{font-size:12px}.cta{margin-top:16px}
+  .hero .role{font-size:15px}
+  .glance b{font-size:17px}
+  .chapter-card{grid-template-columns:minmax(0,1fr) 84px;padding:20px;gap:12px}.chapter-card .art{width:84px}
+  .brief,.brief.three,.lessons,.about{grid-template-columns:1fr}
+  .brief{gap:12px}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rail-track > *,.rail.thirds .rail-track > *{flex-basis:86%}
+  .ex{grid-template-columns:104px minmax(0,1fr)}
+  .reel-main{grid-template-columns:1fr;gap:14px;justify-items:center}
+  .screen{height:min(46svh,420px)}
+  .reel-side{justify-self:stretch}.reel-ctr{order:-1}
+  .reel-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut)}.tab{flex:none}
+  .reel-info p{font-size:15px}
+  .logo-row{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}.logo-row video{height:auto;width:100%}
+  .grids{grid-template-columns:1fr 1fr;gap:14px}.tiles{max-width:none}
+  .about .photo{max-width:130px}
+  .timeline div{grid-template-columns:96px minmax(0,1fr)}.timeline p{font-size:14px}
+  .kick span{margin-left:0}
+}
+
+/* motion: pieces of each screen rise in with a little overshoot, once */
+/* one set of timings for every animation; phones get shorter ones so nothing trails behind the finger */
+:root{--t-rise:.6s;--t-fade:.4s;--t-step:70ms;--t-wipe:.6s}
+@media (max-width:720px){:root{--t-rise:.38s;--t-fade:.25s;--t-step:35ms;--t-wipe:.4s}}
+@media (prefers-reduced-motion:no-preference){
+  .js [data-in]{transform:translateY(14px);transition:transform var(--t-rise) var(--bounce);transition-delay:calc(min(var(--d,0),5) * var(--t-step))}
+  .js .in [data-in],.js .in[data-in]{transform:none}
+  .js .figs .key b::after{transform:scaleX(0);transition:transform .9s .8s var(--bounce)}
+  .js .in .figs .key b::after{transform:scaleX(1)}
+  .js .figs b.bump{animation:bump .5s var(--bounce)}
+  @keyframes bump{40%{transform:scale(1.12)}100%{transform:none}}
+  .js .screen.swap{animation:swap .6s var(--bounce)}
+  @keyframes swap{from{transform:scale(.92) rotate(-1.5deg);opacity:.4}to{transform:none;opacity:1}}
+}
+
+/* version 7: colour floods with woven and printed textures. A flood re-sets the tokens, so every component inside it adapts. */
+.chap,.slide{position:relative}
+.chap{--sc:var(--c0);background:color-mix(in srgb,var(--c0) var(--mix),var(--paper))}
+:root{--mix:8%}
+.flood{--ink:#fff;--paper:var(--fl);--muted:#FBF8F0;--line:rgba(255,255,255,.35);--card:color-mix(in srgb,var(--fl) 82%,#000);--ledger:color-mix(in srgb,var(--fl) 82%,#000);background:var(--fl);color:var(--ink);overflow:clip;isolation:isolate}
+.flood.lite{--ink:#111318;--muted:#1E1A08;--line:rgba(17,19,24,.35);--card:#FFD34D;--ledger:#FFD34D}
+.flood::before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:min(62%,720px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23fff' stroke-width='4'%3E%3Ccircle cx='30' cy='30' r='17'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Cpath d='M82 13v34M98 13v34M82 18h16M82 30h16M82 42h16M134 14l32 32M166 14l-32 32M14 74l32 32M46 74l-32 32'/%3E%3Ccircle cx='90' cy='90' r='17'/%3E%3Ccircle cx='90' cy='90' r='8'/%3E%3Cpath d='M142 73v34M158 73v34M142 78h16M142 90h16M142 102h16M22 133v34M38 133v34M22 138h16M22 150h16M22 162h16M74 134l32 32M106 134l-32 32'/%3E%3Ccircle cx='150' cy='150' r='17'/%3E%3Ccircle cx='150' cy='150' r='8'/%3E%3C/svg%3E") 0 0/150px;opacity:.15;-webkit-mask:linear-gradient(245deg,#000 10%,transparent 72%);mask:linear-gradient(245deg,#000 10%,transparent 72%)}
+.flood::after{content:"";position:absolute;z-index:-1;left:-110px;bottom:-110px;width:min(420px,62vw);aspect-ratio:1;background:radial-gradient(circle,var(--dot) 0 4.5px,transparent 5px) 0 0/16px 16px;-webkit-mask:radial-gradient(circle at 25% 75%,#000,transparent 68%);mask:radial-gradient(circle at 25% 75%,#000,transparent 68%)}
+.flood.lite::before{filter:invert(1);opacity:.1}
+.weave{position:absolute;inset:auto 0 0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='22'%3E%3Crect width='96' height='22' fill='%23111318'/%3E%3Crect width='96' height='5' fill='%23F2B705'/%3E%3Crect y='17' width='96' height='5' fill='%23C2502A'/%3E%3Cpath d='M4 11h16M28 11h8M44 11h16M68 11h8M84 11h8' stroke='%23F4F1EA' stroke-width='5'/%3E%3Cpath d='M8 2.5h8M32 2.5h8M56 2.5h8M80 2.5h8M20 19.5h8M44 19.5h8M68 19.5h8' stroke='%23111318' stroke-width='3'/%3E%3C/svg%3E") 0 0/78px 18px}
+.flood .chapter-card{background:color-mix(in srgb,var(--fl) 76%,#000);border:3px solid rgba(255,255,255,.22);box-shadow:10px 10px 0 var(--pop)}
+.flood.lite .chapter-card{background:#1B3FA0;color:#fff;border-color:#111318}
+.flood .kick i{background:var(--pop)}.flood .kick em{color:var(--ink)}
+.flood :focus-visible{outline-color:#F2B705}.flood.lite :focus-visible{outline-color:#111318}
+.flood .screen,.flood .slides-track img{box-shadow:8px 8px 0 var(--pop)}.flood .screen{box-shadow:none;outline:4px solid var(--pop)}
+.flood .slides-track img{border:0;box-shadow:none}
+.lessons div{background:color-mix(in srgb,var(--c0) 20%,var(--paper))}
+.ledger{border:2px solid color-mix(in srgb,var(--c0) 55%,var(--paper));box-shadow:8px 8px 0 var(--c0)}
+.slide:not(.flood) .brief b,.slide:not(.flood) .lessons b{color:var(--ink)}
+
+/* opening */
+#home{--fl:#1B3FA0;--dot:#C2502A;--pop:#F2B705;padding-bottom:34px}
+.open{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"hd st" "bd st" "dr dr";column-gap:36px;align-items:end}
+.open .hd{grid-area:hd;align-self:end}.open .bd{grid-area:bd;align-self:start}
+.open h1{font-size:clamp(28px,5.2vw,60px);line-height:1}
+.open .line{font-size:clamp(17px,2vw,23px);line-height:1.3;margin-top:12px;font-weight:600;color:#FFD34D}
+.open .role{margin-top:12px;font-size:16px}
+.open .seek{display:inline-block;margin-top:10px;background:#F2B705;color:#111318;font:600 13px/1.2 var(--text);border-radius:8px;padding:7px 10px}
+.open .cta{margin-top:16px}
+.btn.gold{background:#F2B705;border-color:#F2B705;color:#111318}
+.sun{grid-area:st;position:relative;align-self:end;justify-self:center;width:100%;max-width:370px;aspect-ratio:1/1.06;overflow:hidden;border-radius:18px 18px 0 0;background:radial-gradient(circle,#C2502A 0 4.2px,transparent 4.7px) 0 0/15px 15px,#F2B705}
+.sun::before{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 35%,#F2B705 72%)}
+.sun::after{content:"";position:absolute;inset:0 auto 0 0;width:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='22'%3E%3Crect width='96' height='22' fill='%23111318'/%3E%3Crect width='96' height='5' fill='%23F2B705'/%3E%3Crect y='17' width='96' height='5' fill='%23C2502A'/%3E%3Cpath d='M4 11h16M28 11h8M44 11h16M68 11h8M84 11h8' stroke='%23F4F1EA' stroke-width='5'/%3E%3Cpath d='M8 2.5h8M32 2.5h8M56 2.5h8M80 2.5h8M20 19.5h8M44 19.5h8M68 19.5h8' stroke='%23111318' stroke-width='3'/%3E%3C/svg%3E") 0 0/78px 18px;background-size:96px 26px}
+.sun img{position:absolute;left:13%;bottom:0;width:82%;height:auto;display:block;filter:drop-shadow(0 0 0 #F4F1EA) drop-shadow(5px 5px 0 rgba(17,19,24,.35))}
+.doors{grid-area:dr;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;margin-top:0}
+.door{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:8px;background:var(--b);color:var(--o,#fff);text-decoration:none;border-radius:14px;padding:12px;min-height:104px;align-content:start;overflow:hidden;border:2px solid rgba(255,255,255,.35);transition:transform .35s var(--bounce)}
+.door:hover{transform:translateY(-5px) rotate(-.6deg)}
+.door b{font:600 14px/1.2 var(--head);overflow-wrap:anywhere}
+.door span{grid-column:1;font-size:13px;line-height:1.3}
+.door img{grid-column:2;grid-row:1/3;width:54px;height:76px;object-fit:cover;border-radius:8px;transform:rotate(4deg);border:2px solid #F4F1EA;background:#fff}
+.hello{flex:none;height:44px;padding:0 16px;background:var(--ink);color:var(--paper)}
+.kick{max-width:none}
+@media (min-width:981px){#crail .rail-track > *{flex-basis:calc(25% - 10.5px)}}
+/* carousel picker */
+.cstrip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding:4px 2px}
+.cstrip::-webkit-scrollbar{display:none}
+.cthumb{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-height:60px;padding:5px 14px 5px 5px;border-radius:12px;border:2px solid transparent;background:color-mix(in srgb,#000 25%,transparent);color:#fff;font:600 13px/1.2 var(--text);text-align:left;cursor:pointer}
+.cthumb img{width:40px;height:50px;object-fit:cover;border-radius:7px;flex:none}
+.cthumb[aria-pressed="true"]{border-color:#F2B705;background:#F2B705;color:#111318}
+/* about */
+.about .photo{max-width:360px}
+.about .photo::before{background:#F2B705;border-radius:0}
+.about .photo img{border-radius:0;object-position:50% 50%}
+.skip{position:fixed;left:16px;top:-80px;z-index:50;background:#F2B705;color:#111318;padding:12px 16px;border-radius:10px;font-weight:600}.skip:focus{top:12px}
+footer .btn{margin-top:10px}
+#contact{--c0:#12307F}#contact footer{border-color:rgba(255,255,255,.35)}
+#contact .bus{filter:drop-shadow(0 0 0 #fff)}
+@media (min-width:981px){.slide:not(#home){align-content:center}}
+@media (max-width:980px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){
+  html{scroll-snap-type:none}.trio .pg{display:none}.flood::before{opacity:.09}.brand{min-height:44px}.chapter-card h2{font-size:25px}
+  .tab,.chips a,.chips .mark{height:44px}.chips a{padding:0 12px}.top .wrap{gap:8px}.hello{padding:0 12px;font-size:13px}
+  .open{grid-template-columns:minmax(0,1fr) 124px;grid-template-areas:"hd st" "bd bd" "dr dr";column-gap:12px}
+  .open h1{font-size:clamp(17px,5.35vw,28px)}.open .line{font-size:16px}.open .role{font-size:15px}
+  .sun{border-radius:14px;max-width:124px;aspect-ratio:1/1.25}.sun::after{width:12px;background-size:48px 13px}.sun img{width:98%;left:4%}
+  .doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.door{min-height:88px;padding:10px;grid-template-columns:minmax(0,1fr) 40px}.door img{width:40px;height:56px}.door span{font-size:12px}
+  .door:last-child{grid-column:1/-1;min-height:0}
+  .about .photo{max-width:240px}
+  .flood .chapter-card{box-shadow:6px 6px 0 var(--pop)}.ledger{box-shadow:5px 5px 0 var(--c0)}
+  .label,.brief b{font-size:12px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .door{animation:pop .5s calc(.15s + var(--n)*60ms) var(--bounce) backwards}@keyframes pop{from{transform:translateY(24px) scale(.94)}}
+}
+.still .sun img,.still .door{animation:none!important}
+.slides-track img{object-fit:contain;background:color-mix(in srgb,#5B2A86 55%,#000)}
+.reel-strip{max-width:100%}.thumb{flex-basis:56px}
+
+/* version 10: text never sits on pattern; pattern lives in the margins, the scene and the woven hem */
+.flood::after{content:none}
+.flood::before{left:auto;right:0;inset:0 0 0 auto;width:calc((100vw - 1160px)/2 - 12px);opacity:.2;-webkit-mask:none;mask:none}
+@media (max-width:1320px){.flood::before{content:none}}
+.flood .chapter-card{background:color-mix(in srgb,var(--fl) 72%,#000)}
+.svc h3,.ex h4,.doc h3{color:inherit}
+.lessons div{background:#fff;border:2px solid color-mix(in srgb,var(--c0) 40%,var(--paper))}
+.label,.kick,.src,.stat{color:var(--muted)}
+.ledger{background-image:none}
+.btn{border-width:2px}
+#home{--fl:#1B3FA0;display:block;padding-bottom:0;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+#home .open{grid-template-areas:"hd st" "bd st";padding-top:8px}
+#home .sun{align-self:center;max-width:300px;border-radius:18px;aspect-ratio:1/1.08;margin-bottom:18px;background:#F2B705}
+#home .sun::before{content:none}
+.open .line{color:#FFD34D}
+.lagos{position:relative;margin-top:14px;height:min(42svh,330px);--a:#7FC4E8;--b1:#8FB0C9;--b2:#3F6286;--w:#E8F4FB;--lag:#2E7F9E;--sunc:#FFE08A;background:var(--a);overflow:hidden;transition:background .8s}
+.lagos svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene path,.scene circle{transition:fill .8s,opacity .8s}
+.b1{fill:var(--b1)}.b2{fill:var(--b2)}.win{fill:var(--w)}.sunball{fill:var(--sunc)}.lagoon{fill:var(--lag)}.deck,.pylon{fill:#F4F1EA;stroke:#F4F1EA;stroke-width:1.5}.cab path{stroke:#F4F1EA;stroke-width:1.4;fill:none}
+.wave{stroke:#fff;stroke-opacity:.5;stroke-width:2;stroke-linecap:round}.canoe{fill:#0E1116;stroke:#0E1116;stroke-width:2}.kerb{fill:#F2B705}.road{fill:#22252D}.dash{stroke:#F4F1EA;stroke-width:3;stroke-dasharray:34 26}.stars{fill:#fff;opacity:0}
+[data-sky=dawn] .lagos{--a:#F6B68A;--b1:#C98B86;--b2:#5B3D6B;--w:#FFE3A8;--lag:#B5657A;--sunc:#FFE9B0}
+[data-sky=dusk] .lagos{--a:#E2703A;--b1:#A4483E;--b2:#3A1F45;--w:#FFD34D;--lag:#7C2F4E;--sunc:#FFCF5A}
+[data-sky=night] .lagos{--a:#0A1430;--b1:#1B2A55;--b2:#101B3C;--w:#FFD34D;--lag:#0E2350;--sunc:#F4F1EA}[data-sky=night] .stars{opacity:.9}
+.stops{position:absolute;inset:14px 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;z-index:2}
+.stop{position:relative;display:block;background:var(--b);color:var(--o);text-decoration:none;border-radius:10px;border:3px solid #fff;padding:24px 12px 10px;min-height:104px;box-shadow:0 10px 22px -12px rgba(0,0,0,.7);transition:transform .3s var(--bounce)}
+.stop i{position:absolute;left:-3px;right:-3px;top:-3px;background:#F2B705;color:#0E1116;font:600 10px/18px var(--data);letter-spacing:.08em;padding-left:12px;border-radius:10px 10px 0 0;border-bottom:3px solid #0E1116}
+.stop::after{content:"";position:absolute;left:50%;top:100%;width:5px;height:120px;background:#F4F1EA;margin-left:-2px;z-index:-1}
+.stop b{display:block;font:600 15px/1.2 var(--head)}.stop span{font-size:14px;line-height:1.3;display:block;margin-top:4px}
+.stop:hover,.stop:focus-visible{transform:translateY(-6px)}
+.lane{position:absolute;left:0;bottom:2%;width:100%;height:0}
+.danfo{position:absolute;bottom:0;left:0;width:118px;height:auto;overflow:visible;transition:transform 1s cubic-bezier(.3,.1,.2,1)}
+.danfo .wheel{transform-box:fill-box;transform-origin:center;transition:transform 1s cubic-bezier(.3,.1,.2,1)}
+.sky{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:10px;z-index:3;min-height:44px;display:flex;gap:8px;align-items:center;padding:0 14px;border-radius:999px;border:2px solid #fff;background:#0E1116;color:#fff;font:600 13px/1 var(--text);cursor:pointer}
+.prog{height:5px;background:#22252D}.prog b{background:#F2B705}
+#mini{position:absolute;bottom:2px;left:0;width:36px;height:auto;will-change:transform}
+.ba-wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px;align-items:center}
+.ba{--x:50%;position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--c0);aspect-ratio:480/636;max-height:64svh;margin:auto;width:100%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.ba .bf{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .bar{position:absolute;left:var(--x);top:0;bottom:0;width:4px;margin-left:-2px;background:#F2B705}.ba .bar::after{content:"\2194";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#F2B705;color:#0E1116;font:800 20px/44px var(--text);text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.ba:has(input:focus-visible){outline:4px solid #F2B705;outline-offset:3px}
+.tag{position:absolute;top:10px;background:#0E1116;color:#fff;font:600 13px/1 var(--text);padding:8px 10px;border-radius:8px}.tag.l{left:10px}.tag.r{right:10px}
+.lessons.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wall{background:#2A2D35!important;--ink:#fff;--paper:#2A2D35;--muted:#E9E6DD;color:#fff;background-image:repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.28) 46px 49px),repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.2) 118px 121px)!important}
+.wall .kick,.wall .h2{position:relative}
+.pwall{gap:22px;padding:18px 8px 26px;align-items:center}.pwall{--h:min(54svh,480px)}.rail .pwall > *{flex:0 0 auto;width:max-content}
+.pst{position:relative;border:0;padding:8px 8px 0;background:#F4F1EA;color:#0E1116;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 16px 30px -14px #000;transition:transform .35s var(--bounce)}
+.pst:nth-child(odd){transform:rotate(-1.6deg)}.pst:nth-child(even){transform:rotate(1.3deg)}.pst:hover,.pst:focus-visible{transform:rotate(0) translateY(-8px)}
+.pst img{height:calc(var(--h) - 52px);width:auto;max-width:74vw;object-fit:contain;display:block}.pst span{font:600 14px/1.2 var(--text);padding:10px 2px;text-align:left}
+.pst::before{content:"";position:absolute;left:50%;top:-9px;width:76px;height:20px;margin-left:-38px;background:#F2B705;opacity:.92;transform:rotate(-2deg)}
+#shot{width:min(760px,94vw);max-width:none}#shot img{max-width:100%;max-height:78svh;display:block;margin:auto}#shot p{color:#fff;text-align:center;margin:10px auto 0;font-weight:600}
+.svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.svc{background:#fff;color:#0E1116;border:3px solid #0E1116;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}.svc p{font-size:15px}.svc a{margin-top:auto;font-weight:600;min-height:44px;display:flex;align-items:center;color:#12307F}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0;padding-left:20px}.how li{padding-left:4px}
+.next{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:20px;padding:0 16px 0 0;border-radius:10px;background:#0E1116;color:#fff;text-decoration:none;font-weight:600;overflow:hidden;justify-self:start}
+.next span{align-self:stretch;display:flex;align-items:center;background:#F2B705;color:#0E1116;padding:0 12px;font:600 12px/1 var(--data);text-transform:uppercase}
+.flood:not(.lite) .next{background:#fff;color:#0E1116}
+@media (max-width:980px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.stops{grid-template-columns:repeat(5,170px);overflow-x:auto;scrollbar-width:none;padding-bottom:140px;scroll-padding:16px}.stops::-webkit-scrollbar{display:none}}
+@media (max-width:720px){
+  #home .open{grid-template-areas:"hd st" "bd bd"}#home .sun{max-width:124px;margin:0;border-radius:14px}
+  .lagos{height:300px}.stops{inset:12px 0 auto}.danfo{width:104px}
+  .ba-wrap{grid-template-columns:1fr;gap:18px}.ba{max-width:320px}.how,.svcs,.lessons.two{grid-template-columns:1fr}.svc{padding:14px}
+  .pwall{--h:410px}#mini{width:30px}.chips a i{display:none}
+}
+@media (max-width:1340px){.chips a:has(small) span{display:none}.chips small{display:inline}.chips a{padding:0 11px}}
+@media (min-width:981px){#crail .rail-track > *{flex-basis:calc(20% - 11.2px)}.reel .screen{height:min(56svh,560px)}}
+.chap{background:color-mix(in srgb,var(--c0) 9%,#fff)}
+@media (prefers-reduced-motion:reduce){.danfo,.danfo .wheel,.lagos,.scene path{transition:none}}
+
+/* version 11: each section wears its own cloth, behind everything and faded toward the text */
+
+.flood::after{content:none}
+.slide{position:relative;isolation:isolate;overflow:clip}
+.slide:not(.flood){--pc:var(--c0);--po:.2}#contact .slide{--pc:#fff;--po:.15}#contact.flood::before{content:none}
+.slide.flood.lite{--pc:#7A4A00;--po:.22}
+#films .slide{--pc:#3A0F00;--po:.34}#designs .flood{--po:.15}#about .flood{--po:.15}
+#brand .slide:not(.flood){--po:.16}#bb .slide:not(.flood),#about .slide:not(.flood){--po:.34}
+.slide.wall{background-image:none!important;--pc:#F2B705;--po:.16}
+section.chap.flood{background:var(--fl);color:var(--ink)}
+/* loose reading text gets a plain patch, so the cloth shows around it and not through it */
+.how{background:var(--fl);padding-block:10px;border-radius:10px}.slide:not(.flood) .wrap > p:not(.kick),.slide:not(.flood) .sub,.slide:not(.flood) .reel-info,#about .about > div:last-child{background:color-mix(in srgb,var(--c0) 9%,#fff);box-shadow:0 0 0 10px color-mix(in srgb,var(--c0) 9%,#fff);border-radius:4px}
+#home .open,#home .lagos{position:relative}
+#home .sun{background:radial-gradient(circle,#C2502A 0 4.2px,transparent 4.7px) 0 0/15px 15px,#F2B705}
+
+/* version 12: Lagos symbols. Large ones keep to the edges and fade toward the content. */
+:root{--s-bridge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 150h192M4 162h192M96 162V14h8v148M88 190h24l-4-28H92z'/%3E%3Cpath d='M100 18L10 150M100 34L28 150M100 52L46 150M100 72L62 150M100 94L78 150M100 18l90 132M100 34l72 116M100 52l54 98M100 72l38 78M100 94l22 56'/%3E%3Cpath d='M4 182q12-8 24 0t24 0M148 182q12-8 24 0t24 0'/%3E%3C/svg%3E");--s-chiefs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M82 34q0-18 18-18t18 18l-2 8H84z'/%3E%3Cpath d='M85 42q0 22 15 22t15-22M76 72q24-14 48 0l10 60-12 4v54H78v-54l-12-4z'/%3E%3Cpath d='M84 98l16 10 16-10M92 100h16v14H92zM100 120v70'/%3E%3Cpath d='M24 60q0-15 15-15t15 15l-2 7H26z'/%3E%3Cpath d='M27 67q0 18 12 18t12-18M18 94q20-12 40 0l6 24M18 94l-8 50 10 4v42h40v-40M28 112l12 8 12-8M34 114h12v12H34z'/%3E%3Cpath d='M146 60q0-15 15-15t15 15l-2 7h-26z'/%3E%3Cpath d='M149 67q0 18 12 18t12-18M142 94q20-12 40 0l8 50-10 4v42h-40v-40M142 94l-6 24M150 112l12 8 12-8M155 114h12v12h-12z'/%3E%3Cpath d='M4 192h192'/%3E%3C/svg%3E");--s-danfo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 138V66q0-16 16-16h126q12 0 17 10l17 32q4 8 4 16v30h-18M14 138h18M68 138h64'/%3E%3Ccircle cx='50' cy='140' r='17'/%3E%3Ccircle cx='50' cy='140' r='6'/%3E%3Ccircle cx='150' cy='140' r='17'/%3E%3Ccircle cx='150' cy='140' r='6'/%3E%3Cpath d='M28 64h32v28H28zM68 64h32v28H68zM108 64h32v28h-32zM150 64h8l14 28h-22zM14 106h180M14 116h180M44 50v-10h84v10M54 40v-8h26v8M86 40v-12h30v12'/%3E%3C/svg%3E");--s-drum:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='84' cy='34' rx='52' ry='15'/%3E%3Cellipse cx='84' cy='166' rx='52' ry='15'/%3E%3Cpath d='M32 36q12 34 28 64-16 30-28 64M136 36q-12 34-28 64 16 30 28 64M46 46q14 28 24 54-10 26-24 54M66 49q8 26 12 51-4 25-12 51M102 49q-8 26-12 51 4 25 12 51M122 46q-14 28-24 54 10 26 24 54M58 94h52M58 106h52'/%3E%3Cpath d='M180 150l-30-74q-6-22 14-26 14-2 18 10' stroke-width='7'/%3E%3C/svg%3E");--s-eyo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 46q44 14 88 0-6-8-22-10 0-20-22-20t-22 20q-16 2-22 10z'/%3E%3Cpath d='M76 35q18 6 36 0M68 52l-4 34q30 14 60 0l-4-34M78 56v34M90 58v36M102 58v36M112 56v34'/%3E%3Cpath d='M64 84q-28 20-34 58l20 6 8-22-12 62h96l-12-62 6 16 22-12q-12-30-34-46'/%3E%3Cpath d='M74 128l-6 60M94 130v58M114 128l6 60'/%3E%3Cpath d='M168 20v160' stroke-width='8'/%3E%3Cpath d='M160 24h16M160 40h16M152 130l10-2'/%3E%3C/svg%3E");--s-fila:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M48 92q-4-46 34-64 30-14 58 2 26 16 16 62-52-18-108 0z'/%3E%3Cpath d='M82 28q22 22 16 56M52 78q50-20 106 0'/%3E%3Cpath d='M60 92q0 46 42 46t42-46M78 134L30 152l-18 40M126 134l48 18 14 40M78 134l24 26 24-26M88 160h28l-6 26H94z'/%3E%3C/svg%3E");--s-gele:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M62 108Q22 70 50 40q10 12 16 8-4-26 22-34 4 16 14 12 10-16 34-8-4 16 8 18 20-4 28 18-14 4-12 16 6 24-22 40'/%3E%3Cpath d='M62 108q40-24 76 2M66 96q-18-28-6-44M78 90q-8-40 16-60M98 88q4-40 28-52M118 92q18-24 32-34M132 98q14-10 24-22'/%3E%3Cpath d='M66 106q-4 40 8 56 12 18 28 18t28-18q10-14 6-54M86 180v12M118 180v12M60 130q-8 0-6 12 4 8 12 6M140 130q8 0 6 12-4 8-10 6'/%3E%3Ccircle cx='62' cy='158' r='6'/%3E%3Ccircle cx='142' cy='158' r='6'/%3E%3C/svg%3E");--s-keke:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 150V84q0-40 44-40h46q20 0 28 22l20 46 14 10v28h-16M60 150h74'/%3E%3Ccircle cx='46' cy='152' r='16'/%3E%3Ccircle cx='150' cy='152' r='16'/%3E%3Ccircle cx='150' cy='152' r='5'/%3E%3Cpath d='M42 88h40V62q-38-4-40 26zM96 60h24q10 0 16 16l10 24H96zM32 120h138M96 60v88M164 124h14'/%3E%3C/svg%3E");--s-palm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M96 188q-6-56 12-106M110 188q-6-54 8-104'/%3E%3Cpath d='M112 82Q84 46 34 66q38 2 70 22M112 82Q84 24 46 28q38 14 60 54M112 82q0-52 36-66-8 34-30 66M112 82q36-34 72-16-38 4-66 22M112 84q40 0 58 42-32-28-60-36M108 86q-36 4-56 42 22-30 54-38M60 188h84'/%3E%3Ccircle cx='104' cy='92' r='8'/%3E%3Ccircle cx='122' cy='94' r='8'/%3E%3C/svg%3E");--s-sax:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M64 22l26 6q10 4 10 16l-8 88q0 22 20 22 18 0 20-22l4-40q-12-6-14-18 28 8 58-6-2 16-16 22l-6 46q-4 44-48 44-46 0-44-50l8-84-14-4z'/%3E%3Cpath d='M44 30l22-8v10l-20 8z'/%3E%3Ccircle cx='82' cy='70' r='6'/%3E%3Ccircle cx='80' cy='92' r='6'/%3E%3Ccircle cx='77' cy='114' r='6'/%3E%3Ccircle cx='86' cy='140' r='6'/%3E%3Cpath d='M98 60h12M96 82h12M94 104h12'/%3E%3C/svg%3E");--s-stall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 76q16-50 86-50t86 50q-14-12-28 0-14-12-29 0-15-12-29 0-14-12-29 0-15-12-29 0-14-12-28 0zM100 16v10M100 72v48'/%3E%3Cpath d='M100 26q-40 14-57 50M100 26q-16 20-29 50M100 26q16 20 29 50M100 26q40 14 57 50M24 122h152v14H24zM34 136v54M166 136v54M40 122q4-20 18-20t18 20M82 122q4-16 16-16t16 16M122 122q4-22 20-22t20 22M44 156h112'/%3E%3C/svg%3E");--s-theatre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 74Q100 152 194 74Q186 56 164 50 130 34 100 34T36 50Q14 56 6 74z'/%3E%3Cpath d='M24 66q76 56 152 0M44 56q56 40 112 0M66 46q34 24 68 0'/%3E%3Cpath d='M34 98v44M166 98v44M56 108v34M144 108v34M78 116v26M122 116v26M100 118v24M24 142h152v16H24zM6 176h188M88 158v18M112 158v18'/%3E%3C/svg%3E");}
+#home{--big:var(--s-eyo);--side:right -70px bottom 46px}
+#t2f .slide:nth-of-type(1){--big:var(--s-chiefs);--side:right -70px bottom 46px}
+#t2f .slide:nth-of-type(2){--big:var(--s-danfo);--side:right -70px top 84px}
+#t2f .slide:nth-of-type(3){--big:var(--s-keke);--side:right -70px bottom 46px}
+#t2f .slide:nth-of-type(4){--big:var(--s-theatre);--side:right -70px top 84px}
+#bb .slide:nth-of-type(1){--big:var(--s-gele);--side:right -70px bottom 46px}
+#bb .slide:nth-of-type(2){--big:var(--s-drum);--side:right -70px top 84px}
+#bb .slide:nth-of-type(3){--big:var(--s-gele);--side:right -70px bottom 46px}
+#brand .slide:nth-of-type(1){--big:var(--s-theatre);--side:right -70px bottom 46px}
+#brand .slide:nth-of-type(2){--big:var(--s-bridge);--side:right -70px top 84px}
+#brand .slide:nth-of-type(3){--big:var(--s-chiefs);--side:right -70px bottom 46px}
+#brand .slide:nth-of-type(4){--big:var(--s-theatre);--side:right -70px top 84px}
+#films .slide:nth-of-type(1){--big:var(--s-sax);--side:right -70px bottom 46px}
+#designs .slide:nth-of-type(1){--big:var(--s-eyo);--side:right -70px bottom 46px}
+#designs .slide:nth-of-type(2){--big:var(--s-chiefs);--side:right -70px top 84px}
+#services .slide:nth-of-type(1){--big:var(--s-stall);--side:right -70px bottom 46px}
+#about .slide:nth-of-type(1){--big:var(--s-fila);--side:right -70px bottom 46px}
+#about .slide:nth-of-type(2){--big:var(--s-palm);--side:right -70px top 84px}
+#contact .slide:nth-of-type(1){--big:var(--s-bridge);--side:right -70px bottom 46px}
+
+/* the cloth is strongest in the margins and quietest behind the content column */
+.slide::after,.flood.slide::after,#contact .slide::after{content:none}
+.slide.room::after,.flood.slide.room::after,#contact .slide.room::after{content:"";display:block;position:absolute;z-index:-1;inset:auto;left:var(--bx);top:var(--by);width:var(--bs);height:var(--bs);background:var(--pc,#fff);opacity:var(--bo,.17);-webkit-mask:var(--big) center/contain no-repeat;mask:var(--big) center/contain no-repeat}
+.slide{--po:.14}.slide:not(.flood){--po:.15;--bo:.15}#contact .slide{--po:.14;--bo:.17}
+.slide.flood.lite{--po:.17;--bo:.2}#films .slide{--po:.26;--bo:.32}.slide.wall{--po:.1;--bo:.12}
+#bb .slide:not(.flood),#about .slide:not(.flood){--po:.26;--bo:.3}
+@media (max-width:720px){}
+.hem{position:absolute;z-index:-1;inset:auto 0 0;height:34px;background:var(--pc,#fff);opacity:calc(var(--po,.14)*1.5);-webkit-mask:var(--pat) 0 0/68px;mask:var(--pat) 0 0/68px}.weave + .hem,.weave ~ .hem{bottom:18px}#home .hem{display:none}
+#contact .slide .sub,#contact .slide .wrap > p{background:none;box-shadow:none}
+
+/* version 13: ready-tinted tiles, so scrolling moves a picture instead of recomputing a mask */
+#home{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23fff' stroke-opacity='0.14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M14 138V66q0-16 16-16h126q12 0 17 10l17 32q4 8 4 16v30h-18M14 138h18M68 138h64'/%3E%3Ccircle cx='50' cy='140' r='17'/%3E%3Ccircle cx='50' cy='140' r='6'/%3E%3Ccircle cx='150' cy='140' r='17'/%3E%3Ccircle cx='150' cy='140' r='6'/%3E%3Cpath d='M28 64h32v28H28zM68 64h32v28H68zM108 64h32v28h-32zM150 64h8l14 28h-22zM14 106h180M14 116h180M44 50v-10h84v10M54 40v-8h26v8M86 40v-12h30v12'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cellipse cx='84' cy='34' rx='52' ry='15'/%3E%3Cellipse cx='84' cy='166' rx='52' ry='15'/%3E%3Cpath d='M32 36q12 34 28 64-16 30-28 64M136 36q-12 34-28 64 16 30 28 64M46 46q14 28 24 54-10 26-24 54M66 49q8 26 12 51-4 25-12 51M102 49q-8 26-12 51 4 25 12 51M122 46q-14 28-24 54 10 26 24 54M58 94h52M58 106h52'/%3E%3Cpath d='M180 150l-30-74q-6-22 14-26 14-2 18 10' stroke-width='7'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23fff' stroke-opacity='0.21' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='30' cy='30' r='17'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Cpath d='M82 13v34M98 13v34M82 18h16M82 30h16M82 42h16M134 14l32 32M166 14l-32 32M14 74l32 32M46 74l-32 32'/%3E%3Ccircle cx='90' cy='90' r='17'/%3E%3Ccircle cx='90' cy='90' r='8'/%3E%3Cpath d='M142 73v34M158 73v34M142 78h16M142 90h16M142 102h16M22 133v34M38 133v34M22 138h16M22 150h16M22 162h16M74 134l32 32M106 134l-32 32'/%3E%3Ccircle cx='150' cy='150' r='17'/%3E%3Ccircle cx='150' cy='150' r='8'/%3E%3C/svg%3E")}
+#t2f{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23fff' stroke-opacity='0.14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M32 150V84q0-40 44-40h46q20 0 28 22l20 46 14 10v28h-16M60 150h74'/%3E%3Ccircle cx='46' cy='152' r='16'/%3E%3Ccircle cx='150' cy='152' r='16'/%3E%3Ccircle cx='150' cy='152' r='5'/%3E%3Cpath d='M42 88h40V62q-38-4-40 26zM96 60h24q10 0 16 16l10 24H96zM32 120h138M96 60v88M164 124h14'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M14 76q16-50 86-50t86 50q-14-12-28 0-14-12-29 0-15-12-29 0-14-12-29 0-15-12-29 0-14-12-28 0zM100 16v10M100 72v48'/%3E%3Cpath d='M100 26q-40 14-57 50M100 26q-16 20-29 50M100 26q16 20 29 50M100 26q40 14 57 50M24 122h152v14H24zM34 136v54M166 136v54M40 122q4-20 18-20t18 20M82 122q4-16 16-16t16 16M122 122q4-22 20-22t20 22M44 156h112'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23fff' stroke-opacity='0.21' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='60' cy='60' r='46'/%3E%3Ccircle cx='60' cy='60' r='24'/%3E%3Cpath d='M60 14v12M60 94v12M14 60h12M94 60h12M27 27l9 9M84 84l9 9M93 27l-9 9M36 84l-9 9'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='120' cy='0' r='9'/%3E%3Ccircle cx='0' cy='120' r='9'/%3E%3Ccircle cx='120' cy='120' r='9'/%3E%3C/svg%3E")}
+#t2f{--tp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%230E4A31' stroke-opacity='0.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M32 150V84q0-40 44-40h46q20 0 28 22l20 46 14 10v28h-16M60 150h74'/%3E%3Ccircle cx='46' cy='152' r='16'/%3E%3Ccircle cx='150' cy='152' r='16'/%3E%3Ccircle cx='150' cy='152' r='5'/%3E%3Cpath d='M42 88h40V62q-38-4-40 26zM96 60h24q10 0 16 16l10 24H96zM32 120h138M96 60v88M164 124h14'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M14 76q16-50 86-50t86 50q-14-12-28 0-14-12-29 0-15-12-29 0-14-12-29 0-15-12-29 0-14-12-28 0zM100 16v10M100 72v48'/%3E%3Cpath d='M100 26q-40 14-57 50M100 26q-16 20-29 50M100 26q16 20 29 50M100 26q40 14 57 50M24 122h152v14H24zM34 136v54M166 136v54M40 122q4-20 18-20t18 20M82 122q4-16 16-16t16 16M122 122q4-22 20-22t20 22M44 156h112'/%3E%3C/g%3E%3C/svg%3E");--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%230E4A31' stroke-opacity='0.22' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='60' cy='60' r='46'/%3E%3Ccircle cx='60' cy='60' r='24'/%3E%3Cpath d='M60 14v12M60 94v12M14 60h12M94 60h12M27 27l9 9M84 84l9 9M93 27l-9 9M36 84l-9 9'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='120' cy='0' r='9'/%3E%3Ccircle cx='0' cy='120' r='9'/%3E%3Ccircle cx='120' cy='120' r='9'/%3E%3C/svg%3E")}
+#bb{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%237A4A00' stroke-opacity='0.17' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M62 108Q22 70 50 40q10 12 16 8-4-26 22-34 4 16 14 12 10-16 34-8-4 16 8 18 20-4 28 18-14 4-12 16 6 24-22 40'/%3E%3Cpath d='M62 108q40-24 76 2M66 96q-18-28-6-44M78 90q-8-40 16-60M98 88q4-40 28-52M118 92q18-24 32-34M132 98q14-10 24-22'/%3E%3Cpath d='M66 106q-4 40 8 56 12 18 28 18t28-18q10-14 6-54M86 180v12M118 180v12M60 130q-8 0-6 12 4 8 12 6M140 130q8 0 6 12-4 8-10 6'/%3E%3Ccircle cx='62' cy='158' r='6'/%3E%3Ccircle cx='142' cy='158' r='6'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M48 92q-4-46 34-64 30-14 58 2 26 16 16 62-52-18-108 0z'/%3E%3Cpath d='M82 28q22 22 16 56M52 78q50-20 106 0'/%3E%3Cpath d='M60 92q0 46 42 46t42-46M78 134L30 152l-18 40M126 134l48 18 14 40M78 134l24 26 24-26M88 160h28l-6 26H94z'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='80' fill='none' stroke='%237A4A00' stroke-opacity='0.26' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M8 0q16 20 32 20T72 40M72 0Q56 20 40 20T8 40M8 40q16 20 32 20T72 80M72 40Q56 60 40 60T8 80M88 8v10M88 36v10M88 64v10'/%3E%3C/svg%3E")}
+#bb{--tp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23D99F00' stroke-opacity='0.26' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M62 108Q22 70 50 40q10 12 16 8-4-26 22-34 4 16 14 12 10-16 34-8-4 16 8 18 20-4 28 18-14 4-12 16 6 24-22 40'/%3E%3Cpath d='M62 108q40-24 76 2M66 96q-18-28-6-44M78 90q-8-40 16-60M98 88q4-40 28-52M118 92q18-24 32-34M132 98q14-10 24-22'/%3E%3Cpath d='M66 106q-4 40 8 56 12 18 28 18t28-18q10-14 6-54M86 180v12M118 180v12M60 130q-8 0-6 12 4 8 12 6M140 130q8 0 6 12-4 8-10 6'/%3E%3Ccircle cx='62' cy='158' r='6'/%3E%3Ccircle cx='142' cy='158' r='6'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M48 92q-4-46 34-64 30-14 58 2 26 16 16 62-52-18-108 0z'/%3E%3Cpath d='M82 28q22 22 16 56M52 78q50-20 106 0'/%3E%3Cpath d='M60 92q0 46 42 46t42-46M78 134L30 152l-18 40M126 134l48 18 14 40M78 134l24 26 24-26M88 160h28l-6 26H94z'/%3E%3C/g%3E%3C/svg%3E");--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='80' fill='none' stroke='%23D99F00' stroke-opacity='0.39' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M8 0q16 20 32 20T72 40M72 0Q56 20 40 20T8 40M8 40q16 20 32 20T72 80M72 40Q56 60 40 60T8 80M88 8v10M88 36v10M88 64v10'/%3E%3C/svg%3E")}
+#brand{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23fff' stroke-opacity='0.14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M4 150h192M4 162h192M96 162V14h8v148M88 190h24l-4-28H92z'/%3E%3Cpath d='M100 18L10 150M100 34L28 150M100 52L46 150M100 72L62 150M100 94L78 150M100 18l90 132M100 34l72 116M100 52l54 98M100 72l38 78M100 94l22 56'/%3E%3Cpath d='M4 182q12-8 24 0t24 0M148 182q12-8 24 0t24 0'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M6 74Q100 152 194 74Q186 56 164 50 130 34 100 34T36 50Q14 56 6 74z'/%3E%3Cpath d='M24 66q76 56 152 0M44 56q56 40 112 0M66 46q34 24 68 0'/%3E%3Cpath d='M34 98v44M166 98v44M56 108v34M144 108v34M78 116v26M122 116v26M100 118v24M24 142h152v16H24zM6 176h188M88 158v18M112 158v18'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23fff' stroke-opacity='0.21' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M10 0v120M22 0v120M60 0v120M98 0v120M110 0v120'/%3E%3Cpath d='M32 14h18M32 34h18M32 74h18M32 94h18M70 24h18M70 44h18M70 84h18M70 104h18' stroke-width='7'/%3E%3C/svg%3E")}
+#brand{--tp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%2312307F' stroke-opacity='0.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M4 150h192M4 162h192M96 162V14h8v148M88 190h24l-4-28H92z'/%3E%3Cpath d='M100 18L10 150M100 34L28 150M100 52L46 150M100 72L62 150M100 94L78 150M100 18l90 132M100 34l72 116M100 52l54 98M100 72l38 78M100 94l22 56'/%3E%3Cpath d='M4 182q12-8 24 0t24 0M148 182q12-8 24 0t24 0'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M6 74Q100 152 194 74Q186 56 164 50 130 34 100 34T36 50Q14 56 6 74z'/%3E%3Cpath d='M24 66q76 56 152 0M44 56q56 40 112 0M66 46q34 24 68 0'/%3E%3Cpath d='M34 98v44M166 98v44M56 108v34M144 108v34M78 116v26M122 116v26M100 118v24M24 142h152v16H24zM6 176h188M88 158v18M112 158v18'/%3E%3C/g%3E%3C/svg%3E");--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%2312307F' stroke-opacity='0.22' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M10 0v120M22 0v120M60 0v120M98 0v120M110 0v120'/%3E%3Cpath d='M32 14h18M32 34h18M32 74h18M32 94h18M70 24h18M70 44h18M70 84h18M70 104h18' stroke-width='7'/%3E%3C/svg%3E")}
+#films{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%233A0F00' stroke-opacity='0.26' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M64 22l26 6q10 4 10 16l-8 88q0 22 20 22 18 0 20-22l4-40q-12-6-14-18 28 8 58-6-2 16-16 22l-6 46q-4 44-48 44-46 0-44-50l8-84-14-4z'/%3E%3Cpath d='M44 30l22-8v10l-20 8z'/%3E%3Ccircle cx='82' cy='70' r='6'/%3E%3Ccircle cx='80' cy='92' r='6'/%3E%3Ccircle cx='77' cy='114' r='6'/%3E%3Ccircle cx='86' cy='140' r='6'/%3E%3Cpath d='M98 60h12M96 82h12M94 104h12'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cellipse cx='84' cy='34' rx='52' ry='15'/%3E%3Cellipse cx='84' cy='166' rx='52' ry='15'/%3E%3Cpath d='M32 36q12 34 28 64-16 30-28 64M136 36q-12 34-28 64 16 30 28 64M46 46q14 28 24 54-10 26-24 54M66 49q8 26 12 51-4 25-12 51M102 49q-8 26-12 51 4 25 12 51M122 46q-14 28-24 54 10 26 24 54M58 94h52M58 106h52'/%3E%3Cpath d='M180 150l-30-74q-6-22 14-26 14-2 18 10' stroke-width='7'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' fill='none' stroke='%233A0F00' stroke-opacity='0.39' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M0 45a60 60 0 0 1 120 0M18 45a42 42 0 0 1 84 0M36 45a24 24 0 0 1 48 0M-60 90a60 60 0 0 1 120 0M-42 90a42 42 0 0 1 84 0M60 90a60 60 0 0 1 120 0M78 90a42 42 0 0 1 84 0'/%3E%3C/svg%3E")}
+#designs{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23fff' stroke-opacity='0.14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M50 46q44 14 88 0-6-8-22-10 0-20-22-20t-22 20q-16 2-22 10z'/%3E%3Cpath d='M76 35q18 6 36 0M68 52l-4 34q30 14 60 0l-4-34M78 56v34M90 58v36M102 58v36M112 56v34'/%3E%3Cpath d='M64 84q-28 20-34 58l20 6 8-22-12 62h96l-12-62 6 16 22-12q-12-30-34-46'/%3E%3Cpath d='M74 128l-6 60M94 130v58M114 128l6 60'/%3E%3Cpath d='M168 20v160' stroke-width='8'/%3E%3Cpath d='M160 24h16M160 40h16M152 130l10-2'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M14 76q16-50 86-50t86 50q-14-12-28 0-14-12-29 0-15-12-29 0-14-12-29 0-15-12-29 0-14-12-28 0zM100 16v10M100 72v48'/%3E%3Cpath d='M100 26q-40 14-57 50M100 26q-16 20-29 50M100 26q16 20 29 50M100 26q40 14 57 50M24 122h152v14H24zM34 136v54M166 136v54M40 122q4-20 18-20t18 20M82 122q4-16 16-16t16 16M122 122q4-22 20-22t20 22M44 156h112'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23fff' stroke-opacity='0.21' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M70 8l52 62-52 62L18 70zM70 40l25 30-25 30-25-30zM0 8l18 22M140 8l-18 22M0 132l18-22M140 132l-18-22M62 70h16M4 70h8M128 70h8'/%3E%3C/svg%3E")}
+#services{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%237A4A00' stroke-opacity='0.17' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M14 76q16-50 86-50t86 50q-14-12-28 0-14-12-29 0-15-12-29 0-14-12-29 0-15-12-29 0-14-12-28 0zM100 16v10M100 72v48'/%3E%3Cpath d='M100 26q-40 14-57 50M100 26q-16 20-29 50M100 26q16 20 29 50M100 26q40 14 57 50M24 122h152v14H24zM34 136v54M166 136v54M40 122q4-20 18-20t18 20M82 122q4-16 16-16t16 16M122 122q4-22 20-22t20 22M44 156h112'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M32 150V84q0-40 44-40h46q20 0 28 22l20 46 14 10v28h-16M60 150h74'/%3E%3Ccircle cx='46' cy='152' r='16'/%3E%3Ccircle cx='150' cy='152' r='16'/%3E%3Ccircle cx='150' cy='152' r='5'/%3E%3Cpath d='M42 88h40V62q-38-4-40 26zM96 60h24q10 0 16 16l10 24H96zM32 120h138M96 60v88M164 124h14'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%237A4A00' stroke-opacity='0.26' stroke-width='4' stroke-linecap='round'%3E%3Cellipse cx='30' cy='30' rx='15' ry='22'/%3E%3Cpath d='M30 14v32M25 22h10M25 30h10M25 38h10'/%3E%3Cellipse cx='90' cy='90' rx='15' ry='22'/%3E%3Cpath d='M90 74v32M85 82h10M85 90h10M85 98h10M78 18l24 24M102 18L78 42M18 90h24M30 78v24'/%3E%3C/svg%3E")}
+#about{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23fff' stroke-opacity='0.14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M48 92q-4-46 34-64 30-14 58 2 26 16 16 62-52-18-108 0z'/%3E%3Cpath d='M82 28q22 22 16 56M52 78q50-20 106 0'/%3E%3Cpath d='M60 92q0 46 42 46t42-46M78 134L30 152l-18 40M126 134l48 18 14 40M78 134l24 26 24-26M88 160h28l-6 26H94z'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M96 188q-6-56 12-106M110 188q-6-54 8-104'/%3E%3Cpath d='M112 82Q84 46 34 66q38 2 70 22M112 82Q84 24 46 28q38 14 60 54M112 82q0-52 36-66-8 34-30 66M112 82q36-34 72-16-38 4-66 22M112 84q40 0 58 42-32-28-60-36M108 86q-36 4-56 42 22-30 54-38M60 188h84'/%3E%3Ccircle cx='104' cy='92' r='8'/%3E%3Ccircle cx='122' cy='94' r='8'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23fff' stroke-opacity='0.21' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='30' cy='30' r='17'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Cpath d='M82 13v34M98 13v34M82 18h16M82 30h16M82 42h16M134 14l32 32M166 14l-32 32M14 74l32 32M46 74l-32 32'/%3E%3Ccircle cx='90' cy='90' r='17'/%3E%3Ccircle cx='90' cy='90' r='8'/%3E%3Cpath d='M142 73v34M158 73v34M142 78h16M142 90h16M142 102h16M22 133v34M38 133v34M22 138h16M22 150h16M22 162h16M74 134l32 32M106 134l-32 32'/%3E%3Ccircle cx='150' cy='150' r='17'/%3E%3Ccircle cx='150' cy='150' r='8'/%3E%3C/svg%3E")}
+#about{--tp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23D99F00' stroke-opacity='0.26' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M48 92q-4-46 34-64 30-14 58 2 26 16 16 62-52-18-108 0z'/%3E%3Cpath d='M82 28q22 22 16 56M52 78q50-20 106 0'/%3E%3Cpath d='M60 92q0 46 42 46t42-46M78 134L30 152l-18 40M126 134l48 18 14 40M78 134l24 26 24-26M88 160h28l-6 26H94z'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M96 188q-6-56 12-106M110 188q-6-54 8-104'/%3E%3Cpath d='M112 82Q84 46 34 66q38 2 70 22M112 82Q84 24 46 28q38 14 60 54M112 82q0-52 36-66-8 34-30 66M112 82q36-34 72-16-38 4-66 22M112 84q40 0 58 42-32-28-60-36M108 86q-36 4-56 42 22-30 54-38M60 188h84'/%3E%3Ccircle cx='104' cy='92' r='8'/%3E%3Ccircle cx='122' cy='94' r='8'/%3E%3C/g%3E%3C/svg%3E");--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23D99F00' stroke-opacity='0.39' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='30' cy='30' r='17'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Cpath d='M82 13v34M98 13v34M82 18h16M82 30h16M82 42h16M134 14l32 32M166 14l-32 32M14 74l32 32M46 74l-32 32'/%3E%3Ccircle cx='90' cy='90' r='17'/%3E%3Ccircle cx='90' cy='90' r='8'/%3E%3Cpath d='M142 73v34M158 73v34M142 78h16M142 90h16M142 102h16M22 133v34M38 133v34M22 138h16M22 150h16M22 162h16M74 134l32 32M106 134l-32 32'/%3E%3Ccircle cx='150' cy='150' r='17'/%3E%3Ccircle cx='150' cy='150' r='8'/%3E%3C/svg%3E")}
+#contact{--tf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23fff' stroke-opacity='0.14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M36 94L96 48l62 46M48 88v46h98V88M86 134V104h24v30M58 100h16v14H58zM124 100h14v14h-14zM36 134h124M50 134v44M78 134v44M116 134v44M144 134v44'/%3E%3Cpath d='M4 180q12-10 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0M132 160q28 14 60 0l-8 12h-44z'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M96 188q-6-56 12-106M110 188q-6-54 8-104'/%3E%3Cpath d='M112 82Q84 46 34 66q38 2 70 22M112 82Q84 24 46 28q38 14 60 54M112 82q0-52 36-66-8 34-30 66M112 82q36-34 72-16-38 4-66 22M112 84q40 0 58 42-32-28-60-36M108 86q-36 4-56 42 22-30 54-38M60 188h84'/%3E%3Ccircle cx='104' cy='92' r='8'/%3E%3Ccircle cx='122' cy='94' r='8'/%3E%3C/g%3E%3C/svg%3E");--hf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80' fill='none' stroke='%23fff' stroke-opacity='0.21' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M0 20q15-16 30 0t30 0 30 0 30 0M0 40q15-16 30 0t30 0 30 0 30 0M44 66q16 12 34 0l-6 8H50zM61 64V50'/%3E%3C/svg%3E")}
+
+.slide::before,.flood.slide::before,#contact .slide::before{content:"";display:block;position:absolute;z-index:-1;inset:0;width:auto;opacity:1;filter:none;-webkit-mask:none;mask:none;background:linear-gradient(90deg,transparent,var(--veil) 16%,var(--veil) 84%,transparent),var(--tx) 50% 0/240px}
+.slide{--veil:color-mix(in srgb,var(--c0) 9%,rgba(255,255,255,.6));--tx:var(--tp);--hm:var(--hp)}
+.slide.flood,#contact .slide{--veil:color-mix(in srgb,var(--fl) 58%,transparent);--tx:var(--tf);--hm:var(--hf)}
+.slide:not(.flood){--veil:color-mix(in srgb,color-mix(in srgb,var(--c0) 9%,#fff) 58%,transparent)}#contact .slide{--veil:color-mix(in srgb,var(--fl) 58%,transparent)}
+.slide.wall{--tx:none;--hm:none;--veil:transparent}
+.hem{background:var(--hm) 0 0/68px;opacity:1;-webkit-mask:none;mask:none}
+@media (max-width:720px){.slide::before,.flood.slide::before,#contact .slide::before{background:linear-gradient(var(--veil),var(--veil)),var(--tx) 50% 0/210px}.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}}
+/* screens far from view are not laid out or painted until they come near */
+.slide:not(#home){content-visibility:auto;contain-intrinsic-size:auto 100svh}
+.danfo,#mini{will-change:transform}
+.slide.wall{--tx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%23F2B705' stroke-opacity='0.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2836 36%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M50 46q44 14 88 0-6-8-22-10 0-20-22-20t-22 20q-16 2-22 10z'/%3E%3Cpath d='M76 35q18 6 36 0M68 52l-4 34q30 14 60 0l-4-34M78 56v34M90 58v36M102 58v36M112 56v34'/%3E%3Cpath d='M64 84q-28 20-34 58l20 6 8-22-12 62h96l-12-62 6 16 22-12q-12-30-34-46'/%3E%3Cpath d='M74 128l-6 60M94 130v58M114 128l6 60'/%3E%3Cpath d='M168 20v160' stroke-width='8'/%3E%3Cpath d='M160 24h16M160 40h16M152 130l10-2'/%3E%3C/g%3E%3Cg transform='translate%28176 176%29 scale%28.34%29' stroke-width='9'%3E%3Cpath d='M14 76q16-50 86-50t86 50q-14-12-28 0-14-12-29 0-15-12-29 0-14-12-29 0-15-12-29 0-14-12-28 0zM100 16v10M100 72v48'/%3E%3Cpath d='M100 26q-40 14-57 50M100 26q-16 20-29 50M100 26q16 20 29 50M100 26q40 14 57 50M24 122h152v14H24zM34 136v54M166 136v54M40 122q4-20 18-20t18 20M82 122q4-16 16-16t16 16M122 122q4-22 20-22t20 22M44 156h112'/%3E%3C/g%3E%3C/svg%3E")}
+/* portrait: a 4:5 frame, and the picture is sized by the frame's height so the head always stays inside */
+#home .sun{aspect-ratio:4/5;height:auto;align-self:center}
+#home .sun img{position:absolute;inset:auto 0 0 auto;height:90%;width:auto;max-width:none;left:calc(50% + 4%);transform:translateX(-50%);object-fit:contain}
+@media (min-width:721px){#home .sun{max-width:280px}}
+@media (max-width:720px){#home .sun{width:100%;max-width:132px}#home .open{grid-template-columns:minmax(0,1fr) 132px}}
+@media (max-width:359px){#home .sun{max-width:108px}#home .open{grid-template-columns:minmax(0,1fr) 108px}}
+.ttl{font:600 17px/1.35 var(--text);color:#fff;max-width:none;margin-top:12px}.ttl span{white-space:nowrap}.ttl i{font-style:normal;color:#F2B705;padding-inline:3px}.ttl.dark{color:var(--ink);margin-top:8px}.ttl.dark i{color:#8A3212}.open .ttl + .role{margin-top:8px}
+@media (max-width:720px){.ttl{font-size:15px;margin-top:4px}.ttl span{white-space:normal}}
+@media (min-width:981px){.ttl{font-size:15px}.ttl i{padding-inline:1px}.lagos{height:min(38svh,330px)}#home .open{padding-top:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#t2f">Skip to the work</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Oluwatobiloba Kugblenu, back to top"><span class="mono">OK</span><b>Oluwatobiloba Kugblenu</b></a>
+    <nav class="chips" id="chips" aria-label="Sections">
+      <i class="mark" aria-hidden="true"></i>
+      <a href="#t2f" data-c="#145C3E" style="--c:#145C3E"><i></i><span>Tyres to Furniture</span><small>Tyres</small></a>
+      <a href="#bb" data-c="#F2B705" style="--c:#F2B705"><i></i><span>Braids&amp;Boujee</span><small>Braids</small></a>
+      <a href="#brand" data-c="#1B3FA0" style="--c:#1B3FA0"><i></i><span>Brand refresh</span><small>Brand</small></a>
+      <a href="#films" data-c="#A9431F" style="--c:#A9431F"><i></i><span>Films</span></a>
+      <a href="#designs" data-c="#5B2A86" style="--c:#5B2A86"><i></i><span>Designs</span></a>
+      <a href="#services" data-c="#F2B705" style="--c:#F2B705"><i></i><span>Services</span></a>
+      <a href="#about" data-c="#145C3E" style="--c:#145C3E"><i></i><span>About</span></a>
+    </nav>
+    <a class="btn hello" href="#contact">Contact</a>
+  </div>
+  <div class="prog" aria-hidden="true"><b id="prog"></b><svg id="mini" viewBox="0 0 64 34"><path d="M3 26V9q0-6 6-6h36q5 0 8 5l7 9q1 2 1 4v5z" fill="#F2B705" stroke="#0E1116" stroke-width="3"/><path d="M9 8h10v8H9zM23 8h10v8H23zM37 8h8l5 8H37z" fill="#CFE0F5"/><path d="M4 21h57" stroke="#0E1116" stroke-width="3"/><circle cx="17" cy="27" r="5.5" fill="#0E1116"/><circle cx="48" cy="27" r="5.5" fill="#0E1116"/></svg></div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="slide flood" id="home" data-chap="#F2B705">
+  <div class="wrap open">
+    <div class="hd">
+      <h1>Oluwatobiloba Kugblenu</h1>
+      <p class="line">I plan the story, make it, and report what changed.</p>
+    </div>
+    <div class="bd">
+      <p class="ttl"><span>Media &amp; Communications</span> <i aria-hidden="true">|</i> <span>Content Strategist &amp; Designer</span> <i aria-hidden="true">|</i> <span>Nonprofit Storytelling</span></p>
+      <p class="role">Communications Associate at Karis &amp; Eleos Foundation, Lagos, through the Jobberman–Mastercard Foundation programme. I write the strategy, make the films and designs, run the paid boosts and report the results.</p>
+      <p class="seek">Open to communications, social media and content roles</p>
+      <div class="cta"><a class="btn gold" href="#t2f">See the work<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a><a class="btn" href="d/Oluwatobiloba-Kugblenu-CV.pdf" target="_blank" rel="noopener">View CV</a></div>
+    </div>
+    <div class="sun"><img src="i/hero-cut.webp" fetchpriority="high" width="760" height="900" alt="Oluwatobiloba Kugblenu in a navy kaftan and round blue glasses"></div>
+  </div>
+  <div class="lagos" id="lagos"><svg class="scene" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="sunball" cx="250" cy="104" r="46"/><g class="stars"><circle cx="90" cy="30" r="2"/><circle cx="330" cy="22" r="1.6"/><circle cx="520" cy="44" r="2"/><circle cx="700" cy="20" r="1.6"/><circle cx="1010" cy="34" r="2"/><circle cx="1130" cy="58" r="1.6"/></g>
+<path class="b1" d="M0 164v-29h62v29z"/><path class="b1" d="M71 164v-26h42v26z"/><path class="b1" d="M115 164v-66h35v66z"/><path class="b1" d="M161 164v-72h56v72z"/><path class="b1" d="M230 164v-44h49v44z"/><path class="b1" d="M293 164v-41h27v41z"/><path class="b1" d="M329 164v-70h38v70z"/><path class="b1" d="M375 164v-58h60v58z"/><path class="b1" d="M447 164v-36h32v36z"/><path class="b1" d="M490 164v-68h61v68z"/><path class="b1" d="M565 164v-66h42v66z"/><path class="b1" d="M621 164v-51h31v51z"/><path class="b1" d="M659 164v-47h31v47z"/><path class="b1" d="M704 164v-40h52v40z"/><path class="b1" d="M765 164v-72h32v72z"/><path class="b1" d="M802 164v-30h44v30z"/><path class="b1" d="M848 164v-65h38v65z"/><path class="b1" d="M893 164v-36h57v36z"/><path class="b1" d="M960 164v-65h62v65z"/><path class="b1" d="M1035 164v-25h58v25z"/><path class="b1" d="M1105 164v-39h49v39z"/><path class="b1" d="M1165 164v-43h53v43z"/><path class="b2" d="M20 168v-45h33v45z"/><path class="win" d="M26 132h5v7h-5z"/><path class="win" d="M26 146h5v7h-5z"/><path class="win" d="M38 146h5v7h-5z"/><path class="b2" d="M59 168v-59h45v59z"/><path class="win" d="M65 118h5v7h-5z"/><path class="win" d="M77 118h5v7h-5z"/><path class="win" d="M89 118h5v7h-5z"/><path class="win" d="M89 132h5v7h-5z"/><path class="win" d="M65 146h5v7h-5z"/><path class="win" d="M77 146h5v7h-5z"/><path class="b2" d="M114 168v-81h45v81z"/><path class="win" d="M120 96h5v7h-5z"/><path class="win" d="M132 96h5v7h-5z"/><path class="win" d="M144 96h5v7h-5z"/><path class="win" d="M132 110h5v7h-5z"/><path class="win" d="M144 110h5v7h-5z"/><path class="win" d="M132 124h5v7h-5z"/><path class="win" d="M120 138h5v7h-5z"/><path class="win" d="M144 152h5v7h-5z"/><path class="b2" d="M167 168v-100h30v100z"/><path class="win" d="M173 77h5v7h-5z"/><path class="win" d="M185 77h5v7h-5z"/><path class="win" d="M173 105h5v7h-5z"/><path class="win" d="M173 119h5v7h-5z"/><path class="win" d="M185 133h5v7h-5z"/><path class="win" d="M173 147h5v7h-5z"/><path class="win" d="M185 147h5v7h-5z"/><path class="b2" d="M211 168v-58h49v58z"/><path class="win" d="M217 119h5v7h-5z"/><path class="win" d="M229 119h5v7h-5z"/><path class="win" d="M217 133h5v7h-5z"/><path class="win" d="M229 133h5v7h-5z"/><path class="win" d="M217 147h5v7h-5z"/><path class="win" d="M229 147h5v7h-5z"/><path class="win" d="M241 147h5v7h-5z"/><path class="b2" d="M269 168v-52h57v52z"/><path class="win" d="M287 125h5v7h-5z"/><path class="win" d="M311 125h5v7h-5z"/><path class="win" d="M275 139h5v7h-5z"/><path class="win" d="M287 139h5v7h-5z"/><path class="win" d="M311 139h5v7h-5z"/><path class="win" d="M287 153h5v7h-5z"/><path class="b2" d="M339 168v-71h36v71z"/><path class="win" d="M345 106h5v7h-5z"/><path class="win" d="M357 120h5v7h-5z"/><path class="win" d="M345 134h5v7h-5z"/><path class="win" d="M357 134h5v7h-5z"/><path class="win" d="M357 148h5v7h-5z"/><path class="b2" d="M384 168v-58h29v58z"/><path class="win" d="M390 119h5v7h-5z"/><path class="win" d="M402 119h5v7h-5z"/><path class="win" d="M390 133h5v7h-5z"/><path class="win" d="M402 147h5v7h-5z"/><path class="b2" d="M416 168v-63h56v63z"/><path class="win" d="M422 114h5v7h-5z"/><path class="win" d="M434 114h5v7h-5z"/><path class="win" d="M446 114h5v7h-5z"/><path class="win" d="M422 128h5v7h-5z"/><path class="win" d="M434 128h5v7h-5z"/><path class="win" d="M458 128h5v7h-5z"/><path class="win" d="M422 142h5v7h-5z"/><path class="win" d="M446 142h5v7h-5z"/><path class="win" d="M446 156h5v7h-5z"/><path class="b2" d="M475 168v-67h36v67z"/><path class="win" d="M481 124h5v7h-5z"/><path class="win" d="M493 138h5v7h-5z"/><path class="b2" d="M520 168v-90h56v90z"/><path class="win" d="M526 87h5v7h-5z"/><path class="win" d="M538 87h5v7h-5z"/><path class="win" d="M562 87h5v7h-5z"/><path class="win" d="M550 101h5v7h-5z"/><path class="win" d="M526 115h5v7h-5z"/><path class="win" d="M550 115h5v7h-5z"/><path class="win" d="M526 129h5v7h-5z"/><path class="win" d="M550 129h5v7h-5z"/><path class="win" d="M562 129h5v7h-5z"/><path class="win" d="M550 143h5v7h-5z"/><path class="win" d="M562 143h5v7h-5z"/><path class="win" d="M526 157h5v7h-5z"/><path class="win" d="M538 157h5v7h-5z"/><path class="win" d="M550 157h5v7h-5z"/><path class="b2" d="M590 168v-89h39v89z"/><path class="win" d="M596 88h5v7h-5z"/><path class="win" d="M608 88h5v7h-5z"/><path class="win" d="M596 102h5v7h-5z"/><path class="win" d="M608 102h5v7h-5z"/><path class="win" d="M620 102h5v7h-5z"/><path class="win" d="M596 116h5v7h-5z"/><path class="win" d="M608 116h5v7h-5z"/><path class="win" d="M620 116h5v7h-5z"/><path class="win" d="M596 130h5v7h-5z"/><path class="win" d="M608 130h5v7h-5z"/><path class="win" d="M620 130h5v7h-5z"/><path class="win" d="M596 144h5v7h-5z"/><path class="win" d="M608 144h5v7h-5z"/><path class="win" d="M620 144h5v7h-5z"/><path class="win" d="M596 158h5v7h-5z"/><path class="win" d="M608 158h5v7h-5z"/><path class="win" d="M620 158h5v7h-5z"/><path class="b2" d="M634 168v-50h62v50z"/><path class="win" d="M640 127h5v7h-5z"/><path class="win" d="M652 127h5v7h-5z"/><path class="win" d="M664 127h5v7h-5z"/><path class="win" d="M676 127h5v7h-5z"/><path class="win" d="M640 141h5v7h-5z"/><path class="win" d="M664 141h5v7h-5z"/><path class="win" d="M676 141h5v7h-5z"/><path class="win" d="M640 155h5v7h-5z"/><path class="win" d="M652 155h5v7h-5z"/><path class="win" d="M664 155h5v7h-5z"/><path class="win" d="M676 155h5v7h-5z"/>
+<g class="bridge"><path class="deck" d="M640 152h560v9H640z"/><path class="pylon" d="M922 168L927 52h7l5 116z"/><g class="cab"><path d="M930 62L903 152M930 62L957 152"/><path d="M930 62L876 152M930 62L984 152"/><path d="M930 62L849 152M930 62L1011 152"/><path d="M930 62L822 152M930 62L1038 152"/><path d="M930 62L795 152M930 62L1065 152"/><path d="M930 62L768 152M930 62L1092 152"/><path d="M930 62L741 152M930 62L1119 152"/><path d="M930 62L714 152M930 62L1146 152"/><path d="M930 62L687 152M930 62L1173 152"/></g><path class="pylon" d="M700 160v18M790 160v18M1070 160v18M1160 160v18"/></g>
+<path class="lagoon" d="M0 166h1200v40H0z"/><path class="wave" d="M30 180h60M180 190h40M330 178h80M520 192h50M700 182h70M860 194h40M1000 180h80M1130 190h40"/>
+<g class="canoe"><path d="M428 186q34 13 68 0l-8 9h-52z"/><path d="M462 186v-17M462 169l12 22" fill="none"/><circle cx="462" cy="166" r="4"/></g>
+<path class="kerb" d="M0 204h1200v8H0z"/><path class="road" d="M0 212h1200v48H0z"/><path class="dash" d="M0 237h1200"/></svg>
+    <nav class="stops wrap" aria-label="Work, as bus stops"><a class="stop" href="#t2f" style="--b:#145C3E;--o:#fff"><i aria-hidden="true">BUS STOP</i><b>Tyres to Furniture</b><span>145,000 reached on Meta, paid and organic</span></a><a class="stop" href="#bb" style="--b:#F2B705;--o:#0E1116"><i aria-hidden="true">BUS STOP</i><b>Braids&amp;<wbr>Boujee</b><span>24,669 TikTok followers, no paid ads</span></a><a class="stop" href="#brand" style="--b:#0F2768;--o:#fff"><i aria-hidden="true">BUS STOP</i><b>Brand refresh</b><span>See the feed before and after</span></a><a class="stop" href="#films" style="--b:#A03A15;--o:#fff"><i aria-hidden="true">BUS STOP</i><b>Films</b><span>News, campaign, personal</span></a><a class="stop" href="#designs" style="--b:#5B2A86;--o:#fff"><i aria-hidden="true">BUS STOP</i><b>Designs</b><span>Poster wall and carousels</span></a></nav>
+    <div class="lane" aria-hidden="true"><svg class="danfo" id="danfo" aria-hidden="true" viewBox="0 0 320 170" fill="none" stroke="#111318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 38v-8h182v8" stroke-width="3.5"/>
+  <path d="M20 132V62q0-24 22-24h208q16 0 26 14l24 38q4 7 4 16v26z" fill="#F2B705"/>
+  <rect x="36" y="50" width="46" height="34" rx="4" fill="#CFE0F5"/>
+  <rect x="90" y="50" width="46" height="34" rx="4" fill="#CFE0F5"/>
+  <rect x="144" y="50" width="46" height="34" rx="4" fill="#CFE0F5"/>
+  <rect x="198" y="50" width="46" height="34" rx="4" fill="#CFE0F5"/>
+  <path d="M254 50h12l22 38h-34z" fill="#CFE0F5"/>
+  <circle cx="221" cy="70" r="9" fill="#7A4A2E"/>
+  <path d="M229 74l18-20" stroke="#7A4A2E" stroke-width="7"/>
+  <path d="M20 106h284" stroke-width="9"/>
+  <path d="M20 120h284" stroke-width="5"/>
+  <text x="136" y="99" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="11" fill="#111318" stroke="none" letter-spacing=".5">NEXT STOP: YOUR TEAM</text>
+  <circle cx="294" cy="100" r="5" fill="#F4F1EA" stroke-width="2.5"/>
+  <g class="wheel"><circle cx="82" cy="134" r="20" fill="#111318"/><circle cx="82" cy="134" r="8" fill="#D9D3C4"/><path d="M82 116v36M64 134h36" stroke="#5d6170" stroke-width="3"/><circle cx="82" cy="134" r="8" fill="#D9D3C4"/></g>
+  <g class="wheel"><circle cx="250" cy="134" r="20" fill="#111318"/><circle cx="250" cy="134" r="8" fill="#D9D3C4"/><path d="M250 116v36M232 134h36" stroke="#5d6170" stroke-width="3"/><circle cx="250" cy="134" r="8" fill="#D9D3C4"/></g>
+</svg></div>
+    <button class="sky" id="skyBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span id="skyTxt">Lagos light</span></button>
+  </div>
+</section>
+
+<!-- ===== TYRES TO FURNITURE ===== -->
+<section id="t2f" class="chap" data-chap="#145C3E" style="--c0:#0E4A31">
+  <div class="slide flood" style="--fl:#145C3E;--dot:#1F8A5C;--pop:#F2B705"><i class="weave" aria-hidden="true"></i><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Case study 01</em> · The brief<span>1 / 4</span></p>
+    <div class="chapter-card cc-green">
+      <div><h2>Tyres to Furniture</h2><p>Communications and PR for a CSR project funded by Exinity, FXTM's parent company, and delivered by Karis &amp; Eleos. September to November 2026.</p></div>
+      <img loading="lazy" decoding="async" class="art" src="art/tyres.svg" alt="" width="260" height="170">
+    </div>
+    <div class="brief">
+      <div data-in><b>The challenge</b><p>Old tyres clog Lagos drains and get burned, while many public-school pupils learn without a proper seat. The project turned 200 used tyres into 100 learning stations.</p></div>
+      <div data-in><b>Why it mattered</b><p>The funder needed proof the project happened and was worth it. The foundation needed people to understand it, follow it and give.</p></div>
+      <div data-in><b>My role</b><p>Wrote the PR and content strategy, made the films and posts, ran the paid Meta boosts from set-up to results, and wrote the report for the funder. The build and handover were team efforts.</p></div>
+      <div data-in><b>The approach</b><p>Tell it as a story in stages: the idea, the build, a countdown, the handover, then the recap. Real people and real moments over announcements.</p></div>
+    </div>
+  </div></div>
+
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Tyres to Furniture</em> · What the evidence shows<span>2 / 4</span></p>
+    <div class="ledger" data-in>
+      <div class="figs">
+        <div class="key"><b data-count="145000">145,000</b><span>people reached on Meta in 28 days, paid and organic; 99% new to the foundation</span></div>
+        <div><b data-count="9752">9,752</b><span>clicks to the donation page</span></div>
+        <div><b data-count="100">100</b><span>learning stations in five schools</span></div>
+        <div><b>13 Nov</b><span>covered by The Guardian Nigeria</span></div>
+      </div>
+      <p class="src">Source: Tyres to Furniture communications report, 24 Nov 2026 (Meta Business Suite); The Guardian Nigeria, 13 Nov 2026.</p>
+      <div class="quote"><p>"Your kindness has given our students comfort, dignity, and a better learning environment."</p><cite>Plaque from Ewutuntun Junior Grammar School, read at the handover. About the project.</cite></div>
+    </div>
+    <div class="cta" data-in><a class="btn" href="https://guardian.ng/news/nigeria/metro/foundation-donates-100-recycled-tyre-chairs-to-lagos-public-schools/" target="_blank" rel="noopener">Read the Guardian Nigeria article<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+  </div></div>
+
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Tyres to Furniture</em> · Films I made for it<span>3 / 4</span></p>
+    <div class="reel" data-reel="t2f" data-in></div>
+  </div></div>
+
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Tyres to Furniture</em> · Documents and lessons<span>4 / 4</span></p>
+    <div class="rail thirds" data-rail data-in>
+      <div class="rail-track">
+        <div class="doc"><div class="flip" data-flip><img loading="lazy" decoding="async" class="on" src="d/prstrat-1.jpg" alt="PR and content strategy, cover page"><img loading="lazy" decoding="async" src="d/prstrat-2.jpg" alt=""><img loading="lazy" decoding="async" src="d/prstrat-3.jpg" alt=""><img loading="lazy" decoding="async" src="d/prstrat-4.jpg" alt=""><img loading="lazy" decoding="async" src="d/prstrat-5.jpg" alt=""><img loading="lazy" decoding="async" src="d/prstrat-6.jpg" alt=""><span class="pg" data-total="7">Page 1 of 7</span></div><h3>PR and content strategy</h3><p>October. How the campaign would move from build to handover: story films, the funder's visit, the countdown and the press approach.</p></div>
+        <div class="doc"><div class="flip wide" data-flip><img loading="lazy" decoding="async" class="on" src="d/report-1.jpg" alt="Communications report for the funder, cover page"><img loading="lazy" decoding="async" src="d/report-2.jpg" alt=""><img loading="lazy" decoding="async" src="d/report-3.jpg" alt=""><img loading="lazy" decoding="async" src="d/report-4.jpg" alt=""><img loading="lazy" decoding="async" src="d/report-5.jpg" alt=""><img loading="lazy" decoding="async" src="d/report-6.jpg" alt=""><span class="pg" data-total="12">Page 1 of 12</span></div><h3>Report for the funder</h3><p>What was published, how people responded, what the ads achieved, what people said, and the lessons. Approved with one change.</p></div>
+        <div class="doc"><div class="flip" data-flip><img loading="lazy" decoding="async" class="on" src="d/press-1.jpg" alt="Handover press release, page 1"><img loading="lazy" decoding="async" src="d/press-2.jpg" alt=""><span class="pg" data-total="2">Page 1 of 2</span></div><h3>Handover press release</h3><p>Written for the media ahead of the handover; The Guardian Nigeria covered the event on 13 November.</p></div>
+      </div>
+    </div>
+    <div class="lessons">
+      <div data-in><b>Real moments win</b><p>Faces, hands and the day itself drew the strongest response, both organic and paid.</p></div>
+      <div data-in><b>Match each ad to its goal</b><p>Engagement boosts suited the handover; the donation ad was set to win clicks, the action it asked for.</p></div>
+      <div data-in><b>Follow the click to the gift</b><p>Interest in the donation page was strong. Next time: a simpler, trusted way to give.</p></div>
+    </div>
+    <a class="next" href="#bb"><span>Next stop</span><b>Braids&amp;Boujee</b><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div></div>
+</section>
+
+<!-- ===== BRAIDS&BOUJEE ===== -->
+<section id="bb" class="chap" data-chap="#F2B705" style="--c0:#F2B705">
+  <div class="slide flood lite" style="--fl:#F2B705;--dot:#C2502A;--pop:#C2502A"><i class="weave" aria-hidden="true"></i><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Case study 02</em> · The brief<span>1 / 3</span></p>
+    <div class="chapter-card cc-yellow">
+      <div><h2>Braids&amp;<wbr>Boujee</h2><p>My own project since 2024: content strategy, design and short video for a Lagos braiding brand on TikTok.</p></div>
+      <img loading="lazy" decoding="async" class="art" src="art/signboard.svg" alt="" width="260" height="186">
+    </div>
+    <div class="brief">
+      <div data-in><b>The challenge</b><p>A home-service braider in Lagos starting TikTok from zero followers, with no ad budget.</p></div>
+      <div data-in><b>Why it mattered</b><p>For a one-person business, being found is the difference between a slow week and a full one.</p></div>
+      <div data-in><b>My role</b><p>Strategy, editing in CapCut and Canva, graphics, captions, posting and reading the analytics.</p></div>
+      <div data-in><b>The approach</b><p>Inspiration first: curate styles into visual stories people save and talk about. Show the finished look in the first second, title it for search, and answer questions with new posts.</p></div>
+    </div>
+  </div></div>
+
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Braids&amp;Boujee</em> · Hall of fame<span>2 / 3</span></p>
+    <h2 class="h2" data-in>How a following became a community</h2>
+    <p class="sub" data-in>The page grew on inspiration-led creative direction: styles curated into visual stories people wanted to save, talk about and come back to. Seven exhibits, each with the idea and what people did.</p>
+    <div class="rail" data-rail data-in>
+      <div class="rail-track">
+        <article class="ex trio">
+          <div class="media-row">
+            <a class="media" href="https://www.tiktok.com/@braids.boujee/photo/7387351558654135557" target="_blank" rel="noopener" aria-label="Open Ways to style your natural hair on TikTok"><div class="flip tall" data-flip><img loading="lazy" decoding="async" class="on" src="i/hof-nat-1.jpg" data-n="1" alt="Cover: ways to style your natural hair"><img loading="lazy" decoding="async" src="i/hof-nat-3.jpg" data-n="3" alt=""><img loading="lazy" decoding="async" src="i/hof-nat-8.jpg" data-n="8" alt=""><span class="pg" data-word="Photo" data-total="9">Photo 1 of 9</span></div></a>
+            <a class="media" href="https://www.tiktok.com/@braids.boujee/photo/7604179414330477845" target="_blank" rel="noopener" aria-label="Open Hairstyles to try this year on TikTok"><div class="flip tall" data-flip><img loading="lazy" decoding="async" class="on" src="i/hof-y26-1.jpg" data-n="1" alt="Cover: hairstyles to try this year"><img loading="lazy" decoding="async" src="i/hof-y26-2.jpg" data-n="2" alt=""><img loading="lazy" decoding="async" src="i/hof-y26-7.jpg" data-n="7" alt=""><span class="pg" data-word="Photo" data-total="8">Photo 1 of 8</span></div></a>
+            <a class="media" href="https://www.tiktok.com/@braids.boujee/photo/7620499682174831892" target="_blank" rel="noopener" aria-label="Open Short hairstyle inspiration on TikTok"><div class="flip tall" data-flip><img loading="lazy" decoding="async" class="on" src="i/hof-insp-1.jpg" data-n="1" alt="Cover: short hairstyle inspiration, Tanavoho braids"><img loading="lazy" decoding="async" src="i/hof-insp-2.jpg" data-n="2" alt=""><img loading="lazy" decoding="async" src="i/hof-insp-4.jpg" data-n="4" alt=""><img loading="lazy" decoding="async" src="i/hof-insp-8.jpg" data-n="8" alt=""><span class="pg" data-word="Photo" data-total="11">Photo 1 of 11</span></div></a>
+          </div>
+          <div class="ex-body"><span class="plaque">No. 1</span><h4>Inspiration boards</h4>
+            <p><b>The idea.</b> Put the styles women are weighing up into one swipe, and name each one so people can ask for it. Natural hair (July 2024, our work mixed with Pinterest images), a 2026 lookbook, then short styles.</p>
+            <p><b>What people did.</b> Saved them nearly 99,000 times. In the comments they said which styles they'd done, asked about prices, and corrected one name: "swirl braids" are Koroba, a traditional Yoruba style. When natural-hair followers said their hair was too short, a later board covered short styles.</p>
+            <p class="stat">Natural hair 1.6M views, 19,012 saves · 2026 lookbook 3.2M views, 68,032 saves · Short styles 1.5M views, 11,865 saves</p></div>
+        </article>
+        <article class="ex">
+          <a class="media" href="https://www.tiktok.com/@braids.boujee/photo/7665413731706260744" target="_blank" rel="noopener" aria-label="Open the secondary-school hairstyles post on TikTok"><img loading="lazy" decoding="async" src="i/hof-nost-1.jpg" alt="Cover: hairstyles that will remind every girl of secondary school in Nigeria"></a>
+          <div class="ex-body"><span class="plaque">No. 2</span><h4>Memory lane</h4>
+            <p><b>The idea.</b> The hairstyles every Nigerian girl wore in secondary school, from curated archive photos. Posted to start a conversation, not to sell.</p>
+            <p><b>What people did.</b> Named their own school-day styles in the comments:</p>
+            <p class="chips-s"><span>Concord</span><span>Police cap</span><span>Heavenly King</span><span>Koroba</span><span>June 12</span></p>
+            <p class="stat">44.9K views · 52 comments · 215 saves · Jul 2026</p></div>
+        </article>
+        <article class="ex">
+          <a class="media" href="https://www.tiktok.com/@braids.boujee/video/7661617444062055688" target="_blank" rel="noopener" aria-label="Open a Patewo post on TikTok"><div class="flip tall" data-flip><img loading="lazy" decoding="async" class="on" src="i/hof-c-patewo2.jpg" alt="A client in Patewo and base, from behind"><img loading="lazy" decoding="async" src="i/hof-c-shukushort.jpg" alt="A client in Shuku braids"><img loading="lazy" decoding="async" src="i/hof-c-patewo4.jpg" alt="A client in Patewo and base with Bantu knots"><span class="pg" data-word="Style" data-total="3">Style 1 of 3</span></div></a>
+          <div class="ex-body"><span class="plaque">No. 3</span><h4>Culture on the chair</h4>
+            <p><b>The idea.</b> Encourage clients to wear traditional Yoruba styles (Shuku, Patewo and base, Koroba, June 12) and post them as a series. It keeps the styles alive, shows where Lagos beauty comes from, and tests whether they still feel current.</p>
+            <p><b>What happened.</b> 23 posts of Shuku and Patewo between March and November 2026: a steady series rather than a viral one.</p>
+            <p class="stat">23 posts · 39,676 views · 96 comments · Mar–Nov 2026</p></div>
+        </article>
+        <article class="ex">
+          <div class="media"><img loading="lazy" decoding="async" src="m/bb-ohmy-poster.jpg" alt=""><button class="play" data-src="m/bb-ohmy.mp4" aria-label="Play the long boho braids video"><span class="pbtn"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span></button><span class="dur">18 s</span></div>
+          <div class="ex-body"><span class="plaque">No. 4</span><h4>Result first</h4>
+            <p><b>The idea.</b> Open on the finished style, in the first second.</p>
+            <p><b>What people did.</b> Watched it 2.6 million times: an 18-second video from a home-service braider with no ad budget.</p>
+            <p class="stat">2.6M views · Jun 2025 · <a href="https://www.tiktok.com/@braids.boujee/video/7520653545218067717" target="_blank" rel="noopener">On TikTok</a></p></div>
+        </article>
+        <article class="ex">
+          <div class="media"><img loading="lazy" decoding="async" src="m/bb-colour30-poster.jpg" alt=""><button class="play" data-src="m/bb-colour30.mp4" aria-label="Play the colour 30 reply video"><span class="pbtn"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span></button><span class="dur">10 s</span></div>
+          <div class="ex-body"><span class="plaque">No. 5</span><h4>The reply</h4>
+            <p><b>The idea.</b> A follower asked about colour 30. We answered with a new video instead of a comment.</p>
+            <p><b>What people did.</b> One person's question reached 346,700 views: everyone else who had wondered the same thing.</p>
+            <p class="stat">346.7K views · Jun 2025 · <a href="https://www.tiktok.com/@braids.boujee/video/7515475070186278149" target="_blank" rel="noopener">On TikTok</a></p></div>
+        </article>
+        <article class="ex">
+          <a class="media" href="https://www.tiktok.com/@braids.boujee/photo/7517996191573970232" target="_blank" rel="noopener" aria-label="Open the story-time post on TikTok"><div class="flip tall" data-flip><img loading="lazy" decoding="async" class="on" src="i/hof-us-1.jpg" data-n="1" alt="Story time on how I got my first American citizen client: her full, thick natural hair from behind"><img loading="lazy" decoding="async" src="i/hof-us-5.jpg" data-n="5" alt=""><img loading="lazy" decoding="async" src="i/hof-us-6.jpg" data-n="6" alt=""><span class="pg" data-word="Photo" data-total="7">Photo 1 of 7</span></div></a>
+          <div class="ex-body"><span class="plaque">No. 6</span><h4>Behind the chair</h4>
+            <p><b>The idea.</b> A story-time post about our first client from the US. She found us through a cousin who had been showing her our work; it took 3 hours to loosen her old braids and 12 hours to braid.</p>
+            <p><b>Why it's here.</b> A smaller post (1,390 views), kept because it shows what a scroll doesn't: the hours and the care behind one head of braids.</p>
+            <p class="stat">1,390 views · Jun 2025</p></div>
+        </article>
+        <article class="ex">
+          <div class="media-pair">
+            <div class="media"><img loading="lazy" decoding="async" src="m/bb-krock-poster.jpg" alt=""><button class="play" data-src="m/bb-krock.mp4" aria-label="Play the Krock Hair unboxing"><span class="pbtn"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span></button><span class="dur">56 s</span></div>
+            <div class="media"><img loading="lazy" decoding="async" src="m/bb-transition-poster.jpg" alt=""><button class="play" data-src="m/bb-transition.mp4" aria-label="Play the Krock Hair transition"><span class="pbtn"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span></button><span class="dur">20 s</span></div>
+          </div>
+          <div class="ex-body"><span class="plaque">No. 7</span><h4>Brand collaboration: Krock Hair</h4>
+            <p><b>The idea.</b> Krock Hair, a Nigerian hair-extension brand, chose Braids&amp;Boujee as a partner stylist and sent its products. We made an unboxing, then a "wait for it" transition with the stylist in Krock's apron and bonnet.</p>
+            <p><b>What people did.</b> Left 47 comments across the two videos: congratulations, requests for the extensions, and laughter at the transition. Small reach, lively response.</p>
+            <p class="stat">342 and 728 views · 23 and 24 comments · Sep 2026</p></div>
+        </article>
+      </div>
+      <div class="rail-ctl"><button class="ib" data-prev aria-label="Previous exhibit"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><span class="rail-count"></span><button class="ib" data-next aria-label="Next exhibit"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button><span class="label">Figures from TikTok, 28 Nov 2026</span></div>
+    </div>
+  </div></div>
+
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Braids&amp;Boujee</em> · What the evidence shows<span>3 / 3</span></p>
+    <div class="ledger" data-in>
+      <div class="figs">
+        <div class="key"><b data-count="24669">24,669</b><span>followers, from zero, with no paid ads</span></div>
+        <div><b>12M</b><span>post views in the last 365 days</span></div>
+        <div><b>3.2M</b><span>views on the most-watched post</span></div>
+        <div><b>36.6%</b><span>of views came from TikTok search</span></div>
+      </div>
+      <p class="src">Source: TikTok Analytics, 27 Nov 2025 to 26 Nov 2026. Curated images in the exhibits belong to their owners; the client photos appear as posted publicly, without her face.</p>
+    </div>
+    <div class="lessons">
+      <div data-in><b>Search is a channel</b><p>More than a third of views came from people searching for styles, so titles and captions matter as much as the video.</p></div>
+      <div data-in><b>Give people something to keep</b><p>Three inspiration boards were saved nearly 99,000 times, so useful posts stay part of the plan.</p></div>
+      <div data-in><b>Comments are briefs</b><p>Answering a follower's question with a new post ("Colour 30 never fails") became one of the most-watched videos.</p></div>
+    </div>
+    <p class="muted" data-in style="margin-top:14px;font-size:14px">I also designed the Braids&amp;Boujee logo and the business card with its WhatsApp QR code.</p>
+    <a class="next" href="#brand"><span>Next stop</span><b>Brand refresh</b><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div></div>
+</section>
+
+<!-- ===== BRAND REFRESH ===== -->
+<section id="brand" class="chap" data-chap="#1B3FA0" style="--c0:#12307F">
+  <div class="slide flood" style="--fl:#1B3FA0;--dot:#4A74E0;--pop:#F2B705"><i class="weave" aria-hidden="true"></i><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Case study 03</em> · The story<span>1 / 4</span></p>
+    <div class="chapter-card cc-cobalt">
+      <div><h2>Karis &amp; Eleos: a clearer look and a steady voice</h2><p>How I reshaped the foundation's social media between July and November 2026.</p></div>
+      <img loading="lazy" decoding="async" class="art" src="art/billboard.svg" alt="" width="260" height="186">
+    </div>
+    <div class="brief three">
+      <div data-in><b>What I found</b><p>When I joined in July, the pages used mixed templates and posted irregularly, and few posts got people talking. Funders, partners and the women the foundation serves all judge it first by what they see online.</p></div>
+      <div data-in><b>What I changed, and why</b><p>A creative strategy and a redesigned logo, so the brand is recognisable at a glance. Then one visual system and a few recurring series, so followers know what to expect and come back. Real people and programmes first, and a report every month.</p></div>
+      <div data-in><b>Where it is now</b><p>The pages look like one organisation, post on a steady rhythm and show the foundation's actual work. Monthly Instagram views rose from about 1,700 to about 13,300, and LinkedIn impressions doubled without paid ads.</p></div>
+    </div>
+  </div></div>
+
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Brand refresh</em> · The new logo<span>2 / 4</span></p>
+    <div class="logo-row">
+      <video src="m/logo.mp4" poster="m/logo-poster.jpg" muted loop playsinline preload="none" data-autoplay data-in aria-label="Animated reveal of the new Karis &amp; Eleos logo"></video>
+      <div data-in>
+        <div class="steps" data-steps role="img" aria-label="The logo from first draft to final"><img loading="lazy" decoding="async" class="on" src="i/cv-kelogo-2.jpg" alt=""><img loading="lazy" decoding="async" src="i/cv-kelogo-1.jpg" alt=""><img loading="lazy" decoding="async" src="i/cv-kelogo-0.jpg" alt=""><span class="pg">Early draft</span></div>
+        <div class="quote"><p>"It reflects the organization's initials while still following the old structure and brand colours, with a newer and improved look and feel. Well done."</p><cite>Chikezie Ekechukwu, Program Manager, Karis &amp; Eleos, on the logo redesign.</cite></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Brand refresh</em> · How the Instagram grid changed<span>3 / 4</span></p>
+    <div class="ba-wrap"><div class="ba" id="ba" data-in><img loading="lazy" decoding="async" src="i/ig-after.jpg" width="480" height="636" alt="The foundation's Instagram grid after July 2026: campaign, lesson and awareness posts in purple, green, orange and yellow"><img class="bf" loading="lazy" decoding="async" src="i/ig-before.jpg" width="480" height="636" alt="The same grid before July 2026: unrelated templates, colours and reposted news"><span class="tag l">Before July</span><span class="tag r">After</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Slide between the Instagram grid before and after" id="baR"></div>
+      <div><h2 class="h2" data-in>From one-off posts to recognisable series</h2><p class="sub" data-in>Drag across the picture. These are screenshots of the foundation's own Instagram page.</p>
+      <div class="lessons two"><div data-in><b>Before</b><p>Mixed templates and one-off posts. A scroll didn't say what the foundation does.</p></div><div data-in><b>After</b><p>Campaign, lessons and awareness posts share a few strong colours and one type style, so posts are easier to recognise as the foundation's.</p></div></div>
+      <p class="muted" style="font-size:14px;margin-top:12px">One post showing a private individual is blurred.</p></div></div>
+  </div></div>
+
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Brand refresh</em> · What the evidence shows<span>4 / 4</span></p>
+    <div class="ledger" data-in>
+      <div class="figs">
+        <div class="key"><b>1,742 → 13,291</b><span>Instagram views a month</span></div>
+        <div><b>457 → 5,875</b><span>Instagram accounts reached</span></div>
+        <div><b>620 → 1,330</b><span>LinkedIn impressions a month, no paid support</span></div>
+        <div><b>16 → 62</b><span>LinkedIn reactions a month</span></div>
+      </div>
+      <p class="src">Source: my monthly reports. Instagram and LinkedIn, 11 Sep–10 Oct vs 20 Oct–18 Nov 2026. The later month includes the Tyres to Furniture campaign.</p>
+    </div>
+    <p data-in style="margin-top:14px">On LinkedIn, where funders and partners look, I re-cut campaign films as 4:5 videos and wrote partner-facing posts. In September I set a target of 900 impressions and 30 reactions a month; November passed it. The audience is still small, so the gain is in direction and consistency, not scale.</p>
+    <div class="lessons">
+      <div data-in><b>More posts aren't better</b><p>Fewer posts with real people outperformed a busier calendar.</p></div>
+      <div data-in><b>Each platform has a job</b><p>TikTok brings reach; Instagram and LinkedIn bring response.</p></div>
+      <div data-in><b>Next: turn reach into return</b><p>Most new viewers did not follow yet. The next step is giving them a reason to come back. <a href="d/social-1.jpg" target="_blank" rel="noopener">See a monthly report</a>.</p></div>
+    </div>
+    <a class="next" href="#films"><span>Next stop</span><b>Films</b><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div></div>
+</section>
+
+<!-- ===== FILMS ===== -->
+<section id="films" class="chap" data-chap="#A9431F" style="--c0:#8A3212">
+  <div class="slide flood" style="--fl:#A03A15;--dot:#D9743F;--pop:#F2B705"><i class="weave" aria-hidden="true"></i><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Films</em> · Pick a category, then a film</p>
+    <h2 class="h2" data-in>Short films I research, write, direct and edit</h2>
+    <div class="reel" data-reel="all" data-in></div>
+    <a class="next" href="#designs"><span>Next stop</span><b>Designs</b><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div></div>
+</section>
+
+<!-- ===== CAROUSELS ===== -->
+<section id="designs" class="chap" data-chap="#5B2A86" style="--c0:#4A2170">
+  <div class="slide wall"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Designs</em> · Tap a poster to look closer<span>1 / 2</span></p>
+    <h2 class="h2" data-in>The poster wall</h2>
+    <div class="rail" data-rail data-in><div class="rail-track pwall" tabindex="0" aria-label="Posters"><button class="pst" type="button" data-full="c/wall-ng66.jpg" data-t="66 years free. Free to become what?" data-x="Independence Day poster, October 2026"><img loading="lazy" decoding="async" src="c/wall-ng66.jpg" alt="66 years free. Free to become what?"><span>66 years free. Free to become what?</span></button><button class="pst" type="button" data-full="c/wall-naira.jpg" data-t="The Naira note trick" data-x="Know your real profit before you go home"><img loading="lazy" decoding="async" src="c/wall-naira.jpg" alt="The Naira note trick"><span>The Naira note trick</span></button><button class="pst" type="button" data-full="c/wall-stall.jpg" data-t="What does your stall say?" data-x="Drawn over a market photograph"><img loading="lazy" decoding="async" src="c/wall-stall.jpg" alt="What does your stall say?"><span>What does your stall say?</span></button><button class="pst" type="button" data-full="c/wall-market.jpg" data-t="Missing market women" data-x="Illustrated cover, October 2026"><img loading="lazy" decoding="async" src="c/wall-market.jpg" alt="Missing market women"><span>Missing market women</span></button><button class="pst" type="button" data-full="c/wall-name.jpg" data-t="What's in a name?" data-x="Choosing a business name people remember"><img loading="lazy" decoding="async" src="c/wall-name.jpg" alt="What's in a name?"><span>What's in a name?</span></button><button class="pst" type="button" data-full="c/wall-count.jpg" data-t="One day to go" data-x="Handover countdown, November 2026"><img loading="lazy" decoding="async" src="c/wall-count.jpg" alt="One day to go"><span>One day to go</span></button><button class="pst" type="button" data-full="c/wall-logo.jpg" data-t="Braids&amp;Boujee" data-x="Logo"><img loading="lazy" decoding="async" src="c/wall-logo.jpg" alt="Braids&amp;Boujee"><span>Braids&amp;Boujee</span></button></div>
+    <div class="rail-ctl"><button class="ib" data-prev aria-label="Previous posters"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><span class="rail-count"></span><button class="ib" data-next aria-label="Next posters"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+  </div></div>
+
+  <div class="slide flood" style="--fl:#5B2A86;--dot:#8A52BD;--pop:#F2B705"><i class="weave" aria-hidden="true"></i><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Designs</em> · Pick a category, then a carousel<span>2 / 2</span></p>
+    <h2 class="h2" data-in>Carousels that teach, argue and tell</h2>
+    <div class="reel-tabs" id="ctabs" role="group" aria-label="Carousel categories" data-in></div>
+    <div class="cstrip" id="cstrip" role="group" aria-label="Pieces in this category" data-in></div>
+    <p class="sub" id="cWhy" data-in></p>
+    <div class="rail thirds" id="crail" data-rail data-in>
+      <div class="rail-track slides-track" id="ctrack" tabindex="0" aria-label="Carousel slides"></div>
+      <div class="rail-ctl"><button class="ib" data-prev aria-label="Previous slide"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><span class="rail-count"></span><button class="ib" data-next aria-label="Next slide"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    </div>
+    <a class="next" href="#services"><span>Next stop</span><b>Services</b><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div></div>
+</section>
+
+<!-- ===== ABOUT + PERSONAL ===== -->
+<section id="services" class="chap" data-chap="#F2B705" style="--c0:#F2B705">
+  <div class="slide flood lite" style="--fl:#F2B705;--dot:#8A3212;--pop:#8A3212"><i class="weave" aria-hidden="true"></i><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>Services</em> · For employers and clients</p>
+    <h2 class="h2" data-in>What I can do for your team</h2>
+    <div class="svcs"><div class="svc" data-in><h3>Campaign communications and PR</h3><p>A strategy, a press release, campaign content and a results report a funder can use.</p><a href="#t2f">See Tyres to Furniture</a></div><div class="svc" data-in><h3>Social media management and growth</h3><p>A content plan built on search, saves and comments, then monthly reports that say what to change.</p><a href="#bb">See Braids&amp;Boujee</a></div><div class="svc" data-in><h3>Short films</h3><p>Research, script, direction and edit for news, campaign and educational stories.</p><a href="#films">Watch the films</a></div><div class="svc" data-in><h3>Brand and design</h3><p>A logo, a visual system, posters and carousels people can recognise and use.</p><a href="#designs">See the designs</a></div></div>
+    <ol class="how" data-in><li><b>Brief.</b> You tell me the goal, the audience and the deadline.</li><li><b>Plan and make.</b> I propose the story and the pieces, then produce them once you agree.</li><li><b>Report.</b> You get what happened, what it means and what to do next.</li></ol>
+    <div class="cta" data-in><a class="btn solid" href="#contact">Tell me what you need</a></div>
+    <a class="next" href="#about"><span>Next stop</span><b>About</b><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div></div>
+</section>
+
+<section id="about" class="chap" data-chap="#145C3E" style="--c0:#F2B705">
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>About</em> · Who I am<span>1 / 2</span></p>
+    <div class="about">
+      <div class="photo" data-in><img loading="lazy" decoding="async" src="i/about-c.jpg" width="1000" height="1250" alt="Oluwatobiloba in a blue checked shirt and grey sunglasses, on a green and coral printed ground"></div>
+      <div>
+        <h2 class="h2" data-in>A teacher who learned to tell stories on screen</h2>
+        <p class="ttl dark" data-in><span>Media &amp; Communications</span> <i aria-hidden="true">|</i> <span>Content Strategist &amp; Designer</span> <i aria-hidden="true">|</i> <span>Nonprofit Storytelling</span></p>
+        <p data-in style="margin-top:12px">I started in mass communication, then trained and worked as an English teacher, where I learned to make an idea clear to a room. Since 2024 I've taught myself short-form video and design, first for a Lagos braiding brand and now for a foundation that supports women in business. I use AI tools every day to research, script and produce faster, and I check what they give me.</p>
+        <div class="timeline" data-in>
+          <div><b>Jul 2026 – now</b><p>Communications Associate, Karis &amp; Eleos Hand of Hope Foundation, Lagos (Jobberman–Mastercard Foundation programme)</p></div>
+          <div><b>2024 – now</b><p>Braids&amp;Boujee, TikTok content strategy and production (own project)</p></div>
+          <div><b>2024 – 2025</b><p>English and Literature classroom support, NYSC, Ebonyi State</p></div>
+          <div><b>2019 – 2023</b><p>B.A. (Ed.) English Education, University of Abuja</p></div>
+          <div><b>2017</b><p>National Diploma, Mass Communication, Lagos State Polytechnic</p></div>
+        </div>
+        <p class="muted" data-in style="margin-top:12px">English (fluent) · Yoruba and Egun (conversational)</p>
+      </div>
+    </div>
+  </div></div>
+  <div class="slide flood" style="--fl:#161B3A;--dot:#3A4BA8;--pop:#C2502A"><i class="weave" aria-hidden="true"></i><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <p class="kick" data-in><i></i><em>About</em> · Stories I make on my own time<span>2 / 2</span></p>
+    <h2 class="h2" data-in>Personal projects</h2>
+    <p class="sub" data-in>Separate from my professional work. Both are animated series I write, direct and produce, using AI tools and code to do work that would otherwise need a studio.</p>
+    <div class="reel" data-reel="personal" data-in></div>
+    <a class="next" href="#contact"><span>Next stop</span><b>Contact</b><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div></div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="chap flood" data-chap="#111318" style="--c0:#12307F;--fl:#1B3FA0;--dot:#C2502A;--pop:#F2B705">
+  <div class="slide"><i class="hem" aria-hidden="true"></i><div class="wrap">
+    <svg class="bus" aria-hidden="true" viewBox="0 0 320 170" fill="none" stroke="#111318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 38v-8h182v8" stroke-width="3.5"/>
+  <path d="M20 132V62q0-24 22-24h208q16 0 26 14l24 38q4 7 4 16v26z" fill="#F2B705"/>
+  <rect x="36" y="50" width="46" height="34" rx="4" fill="#CFE0F5"/>
+  <rect x="90" y="50" width="46" height="34" rx="4" fill="#CFE0F5"/>
+  <rect x="144" y="50" width="46" height="34" rx="4" fill="#CFE0F5"/>
+  <rect x="198" y="50" width="46" height="34" rx="4" fill="#CFE0F5"/>
+  <path d="M254 50h12l22 38h-34z" fill="#CFE0F5"/>
+  <circle cx="221" cy="70" r="9" fill="#7A4A2E"/>
+  <path d="M229 74l18-20" stroke="#7A4A2E" stroke-width="7"/>
+  <path d="M20 106h284" stroke-width="9"/>
+  <path d="M20 120h284" stroke-width="5"/>
+  <text x="136" y="99" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="11" fill="#111318" stroke="none" letter-spacing=".5">NEXT STOP: YOUR TEAM</text>
+  <circle cx="294" cy="100" r="5" fill="#F4F1EA" stroke-width="2.5"/>
+  <g class="wheel"><circle cx="82" cy="134" r="20" fill="#111318"/><circle cx="82" cy="134" r="8" fill="#D9D3C4"/><path d="M82 116v36M64 134h36" stroke="#5d6170" stroke-width="3"/><circle cx="82" cy="134" r="8" fill="#D9D3C4"/></g>
+  <g class="wheel"><circle cx="250" cy="134" r="20" fill="#111318"/><circle cx="250" cy="134" r="8" fill="#D9D3C4"/><path d="M250 116v36M232 134h36" stroke="#5d6170" stroke-width="3"/><circle cx="250" cy="134" r="8" fill="#D9D3C4"/></g>
+</svg>
+    <p class="kick" data-in><i></i><em>Contact</em></p>
+    <h2 class="h2" data-in>Hiring, or have a project in mind?</h2>
+    <p class="sub" data-in>I'm in Lagos and open to on-site, hybrid and remote roles.</p>
+    <div class="cta" data-in style="align-items:center"><span class="mail" id="mail">kugblenuoluwatobiloba@gmail.com</span><a class="btn gold" href="mailto:kugblenuoluwatobiloba@gmail.com?subject=Your%20portfolio">Email me</a><button class="btn" id="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy email</span></button></div>
+    <div class="cta" data-in><a class="btn" href="d/Oluwatobiloba-Kugblenu-CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a><a class="btn solid" href="https://www.linkedin.com/in/oluwatobiloba-kugblenu-11b86211b" target="_blank" rel="noopener">LinkedIn profile<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+  </div></div>
+  <div class="wrap"><footer>Oluwatobiloba Kugblenu · Lagos · 2026. Figures come from platform analytics and the reports named under each result.<br><button class="btn" id="still" type="button" aria-pressed="false">Pause motion</button></footer></div>
+</section>
+</main>
+
+<dialog id="player" aria-label="Film player"><button class="ib" id="closePlayer" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><video id="video" controls playsinline preload="none"></video></dialog>
+
+<dialog id="shot" aria-label="Poster"><button class="ib" id="closeShot" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><img id="shotI" alt=""><p id="shotT"></p></dialog>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+  const icon = name => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  // ---------- films: one list, shown by category ----------
+  const CATS = {"news": "News & awareness", "t2f": "Tyres to Furniture", "bb": "Braids&Boujee", "personal": "Personal series"};
+  const FILMS = [
+    {f:1, c:"news", src:"route610", poster:"i/route610-cover.jpg", t:"6.10 AM Lagos", d:"90 s", k:"Opening film · November 2026",
+     p:"610 women-led businesses, told as an early-morning radio bulletin. I sourced the story from ThisDay, Arise News and the African Development Bank, chose the format, wrote the script and cut it with clearly labelled stock footage.",
+     q:["\"I like this concept and it's very nice.\"", "Bukola Bamiduro, Executive Director, Karis & Eleos, on the concept, creative direction, format, message and narrative. She asked me to use the same style for the Tyres to Furniture recap."]},
+    {c:"news", src:"girl", t:"Day of the Girl 2026", d:"60 s", k:"Awareness film", p:"Awareness film for the foundation."},
+    {f:1, c:"t2f", src:"tokunbo", t:"The Tokunbo Tyre", d:"60 s", k:"Story series", p:"The life of an imported used tyre, and where it ends up."},
+    {f:1, c:"t2f", src:"chair", t:"Three to a Chair", d:"61 s", k:"Story series", p:"Built on an FXTM team member's memory of sharing one chair with three classmates."},
+    {c:"t2f", f:1, src:"handed", t:"Handed Over", d:"61 s", k:"Handover", p:"The handover day, posted as a joint Instagram post with FXTM."},
+    {c:"bb", src:"bb-ohmy", t:"Result first", d:"18 s", k:"2.6M views · Jun 2025", p:"Open on the finished style, in the first second."},
+    {f:1, c:"bb", src:"bb-colour30", t:"The reply", d:"10 s", k:"346.7K views · Jun 2025", p:"A follower asked about colour 30; we answered with a new video instead of a comment."},
+    {c:"bb", src:"bb-krock", t:"Krock Hair: the unboxing", d:"56 s", k:"Brand collaboration · Sep 2026", p:"Krock Hair chose Braids&Boujee as a partner stylist and sent its products."},
+    {c:"bb", src:"bb-transition", t:"Krock Hair: wait for it", d:"20 s", k:"Brand collaboration · Sep 2026", p:"A transition with the stylist in Krock's apron and bonnet."},
+    {f:1, c:"personal", src:"siko-hl", t:"SIKO Storyverse: \"One Chance\"", d:"28 s", k:"Episode 2 highlight",
+     p:"You chose the cheap bus. Then the men inside start shouting \"Bring phone! Bring money!\" \"How to Survive in Africa\" is a series of short Lagos street stories with a recurring cast. I write each episode, direct the look and voices, and assemble it with AI-assisted animation and narration. Six episodes so far."},
+    {f:1, c:"personal", src:"catch-hl", t:"The Catch: \"The Gold Ring\"", d:"31 s", k:"Episode 1 highlight",
+     p:"A stranger finds a gold ring and insists you keep it. Ten steps later, she's back. My second YouTube channel: animated films that walk through a common street scam from both sides, then name the warning sign. Comes with a launch kit of titles, captions and a posting plan."},
+    {c:"news", src:"market", t:"Financial literacy keeps missing market women", d:"30 s", k:"Campaign film", p:"An illustrated film on who money lessons leave out."},
+    {c:"news", src:"dearma", t:"Dear Ma", d:"60 s", k:"News pick · November 2026", p:"The University of Jos named its first female vice-chancellor, so letters that began \"Dear Sir\" now begin \"Dear Ma\"."},
+    {c:"news", src:"savingpad", t:"I know where to go", d:"45 s", k:"News pick · October 2026", p:"A school pad-request app built by five hearing-impaired students in Abuja, finalists at Technovation. Told in text, so it works without sound."},
+    {c:"news", src:"nobeso", t:"No Be So: He Never Hit Her", d:"52 s", k:"Awareness · November 2026", p:"Signs of abuse without hitting, with a helpline. The characters are fictional."},
+    {c:"news", src:"wimbiz", t:"WIMBIZ grant", d:"51 s", k:"News pick · October 2026", p:"A grant deadline shown as an airport departures board."},
+    {c:"news", src:"plastic", t:"Nigeria's plastic rules", d:"60 s", k:"News explainer", p:"New plastic rules, explained."},
+    {c:"news", src:"teachers", t:"World Teachers' Day", d:"56 s", k:"Awareness day", p:"A film for World Teachers' Day 2026."},
+    {f:1, c:"t2f", src:"t2f-s2", t:"Worn Out, Not Used Up", d:"60 s", k:"Story series", p:"A myth about old tyres, answered."},
+    {f:1, c:"t2f", src:"t2f-s5", t:"Recycle or Upcycle?", d:"30 s", k:"Story series", p:"Is recycling the best we can do with a tyre?"},
+    {f:1, c:"t2f", src:"t2f-sdgfilm", t:"One project, four global goals", d:"57 s", k:"SDG film", p:"What the project has to do with the global goals."},
+    {c:"t2f", src:"t2f-fxtm1", t:"FXTM visit: Off the Streets", d:"56 s", k:"On site", p:"From the FXTM team's visit to the project."},
+    {c:"t2f", src:"t2f-process", t:"How a tyre becomes a seat", d:"57 s", k:"Process", p:"The making, step by step."},
+    {c:"personal", src:"siko1", t:"SIKO 1: Lagos Don Start", d:"14 s", k:"Teaser", p:"The first episode."},
+    {c:"personal", src:"siko3", t:"SIKO 3: Wetin You Carry", d:"17 s", k:"Teaser", p:"Episode 3."},
+    {c:"personal", src:"siko4", t:"SIKO 4: Night For Yaba", d:"23 s", k:"Teaser", p:"Episode 4."},
+    {c:"personal", src:"siko5", t:"SIKO 5: Ole", d:"14 s", k:"Teaser", p:"Episode 5."},
+    {c:"news", src:"daura", t:"Daura: an allegation, a palace, a probe", d:"179 s", k:"News explainer · as of 27 November 2026", p:"Separates what is alleged, what is on record and what is unknown. These are allegations: when it was made, no one had been charged and there was no finding. It uses broadcasters' footage, credited on screen."},
+    {f:1, c:"bb", src:"bb-booked", t:"Booked", d:"10 s", k:"Client video", p:"A short client video."},
+  ];
+  // featured films lead their category; a chapter's own player shows only its featured films
+  FILMS.sort((a, b) => (b.f || 0) - (a.f || 0));
+  const poster = f => f.poster || `m/${f.src}-poster.jpg`;
+
+  function buildReel(root){
+    const mode = root.dataset.reel, cats = mode === "all" ? Object.keys(CATS) : [mode];
+    let cat = cats[0], list = [], idx = 0;
+    const tabs = el("div", "reel-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "Film categories");
+    if (cats.length > 1) cats.forEach(c => { const b = el("button", "tab", CATS[c]); b.type = "button"; b.onclick = () => setCat(c); b.dataset.c = c; tabs.append(b); });
+    const main = el("div", "reel-main"), screen = el("div", "screen"), video = el("video"), cover = el("button", "cover");
+    video.playsInline = true; video.controls = false; video.preload = "none";
+    cover.type = "button"; cover.innerHTML = `<span class="pbtn">${icon("play")}</span>`;
+    screen.append(video, cover);
+    const info = el("div", "reel-info"), kick = el("span", "label"), h = el("h3"), p = el("p"), q = el("div", "quote"), nav = el("div", "reel-nav"), strip = el("div", "reel-strip");
+    const prev = el("button", "ib"), next = el("button", "ib"), count = el("span", "rail-count");
+    prev.innerHTML = icon("left"); next.innerHTML = icon("right"); prev.type = next.type = "button"; prev.setAttribute("aria-label", "Previous film"); next.setAttribute("aria-label", "Next film");
+    nav.append(prev, count, next); const side = el("div", "reel-side"), ctr = el("div", "reel-ctr"); ctr.append(nav, strip); info.append(kick, h, p, q); side.append(info, ctr); main.append(screen, side); root.append(tabs, main);
+    const stop = () => { video.pause(); video.controls = false; screen.classList.remove("playing"); };
+    cover.onclick = () => { screen.classList.add("playing"); video.controls = true; video.play().catch(() => {}); };
+    video.addEventListener("pause", () => { if (video.currentTime === 0 || video.ended) screen.classList.remove("playing"); });
+    video.addEventListener("ended", () => screen.classList.remove("playing"));
+    function show(i, auto){
+      stop(); idx = (i + list.length) % list.length; const f = list[idx];
+      root._arm = () => { video.poster = poster(f); if (!root._src || root._src !== f.src){ video.src = `m/${f.src}.mp4`; root._src = f.src; } }; if (root._near || auto) root._arm();
+      kick.textContent = `${f.k} · ${f.d}`; h.textContent = f.t; p.textContent = f.p;
+      q.hidden = !f.q; if (f.q){ q.textContent = ""; const qp = el("p", null, f.q[0]), qc = el("cite", null, f.q[1]); q.append(qp, qc); }
+      count.textContent = `${idx + 1} / ${list.length}`;
+      [...strip.children].forEach((t, j) => t.setAttribute("aria-current", String(j === idx)));
+      if (!reduce){ screen.classList.remove("swap"); void screen.offsetWidth; screen.classList.add("swap"); }
+      if (auto){ screen.classList.add("playing"); video.controls = true; video.play().catch(() => {}); }
+    }
+    function setCat(c){
+      cat = c; list = FILMS.filter(f => f.c === c && (mode === "all" || f.f)); strip.textContent = "";
+      list.forEach((f, j) => { const t = el("button", "thumb"); t.type = "button"; t.setAttribute("aria-label", `Play ${f.t}`); const im = el("img"); im.src = poster(f); im.alt = ""; im.loading = "lazy"; t.title = f.t; t.append(im); t.onclick = () => show(j, true); strip.append(t); });
+      [...tabs.children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === c)));
+      show(0, false);
+    }
+    prev.onclick = () => show(idx - 1, screen.classList.contains("playing"));
+    next.onclick = () => show(idx + 1, screen.classList.contains("playing"));
+    root._stop = stop;
+    setCat(cat);
+  }
+  const reels = [...document.querySelectorAll("[data-reel]")]; reels.forEach(buildReel);
+  const armer = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target._near = true; e.target._arm(); armer.unobserve(e.target); } }), {rootMargin: "90% 0px"}) : null;
+  reels.forEach(r => armer ? armer.observe(r) : (r._near = true, r._arm()));
+
+  // ---------- rails ----------
+  function wireRail(r){
+    const track = r.querySelector(".rail-track"), prev = r.querySelector("[data-prev]"), next = r.querySelector("[data-next]"), count = r.querySelector(".rail-count");
+    const step = () => { const a = track.children[0], b = track.children[1]; return a ? (b ? b.offsetLeft - a.offsetLeft : a.offsetWidth) : 1; };
+    const update = () => { const n = track.children.length; if (!n) return; const per = Math.max(1, Math.round(track.clientWidth / step())), i = Math.min(n - 1, Math.round(track.scrollLeft / step()));
+      if (count) count.textContent = per >= n ? `${n} items` : `${i + 1} / ${n}`;
+      if (prev){ prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; }
+      const ctl = r.querySelector(".rail-ctl"); if (ctl) ctl.hidden = per >= n; };
+    prev && (prev.onclick = () => track.scrollBy({left: -step(), behavior: reduce ? "auto" : "smooth"}));
+    next && (next.onclick = () => track.scrollBy({left: step(), behavior: reduce ? "auto" : "smooth"}));
+    track.addEventListener("scroll", () => requestAnimationFrame(update), {passive: true});
+    track.addEventListener("keydown", e => { if (e.key === "ArrowRight"){ e.preventDefault(); next?.click(); } if (e.key === "ArrowLeft"){ e.preventDefault(); prev?.click(); } });
+    addEventListener("resize", update); r._update = update; update();
+  }
+  document.querySelectorAll("[data-rail]").forEach(wireRail);
+
+  // ---------- design carousels ----------
+  const CGROUPS = { money: "Money & business", views: "Explainers & stories", tyres: "Tyres to Furniture" };
+  // a Map keeps this order (object keys that look like numbers would not)
+  const CAR = new Map([
+    ["5skills", ["5 skills every market woman needs", "Pricing first: guessing your price is costing you money. Five free skills for anyone who sells, one per slide.", 6, "money"]],
+    ["fivefree", ["Five Free Places", "Practical help for women in business: five free places to go, and what each one offers.", 9, "money"]],
+    ["twopocket", ["The two-pocket method", "Where did today's money go? Keeping business money and house money apart.", 7, "money"]],
+    ["rights", ["Know Your Rights", "Five things every market woman should know about her rights, for International Literacy Day.", 6, "money"]],
+    ["myth", ["Myth vs Truth: NGOs", "Names a common doubt about NGOs out loud, then answers it slide by slide.", 6, "views"]],
+    ["adenike", ["KEF Feature: Adenike Ogunlesi", "A founder's story told in seven slides.", 7, "views"]],
+    ["chic", ["Kinda chic to change your mind", "A personal-voice carousel on changing the plan at 27.", 5, "views"]],
+    ["sdg", ["One project. Four global goals.", "What the project has to do with the global goals.", 5, "tyres"]],
+    ["eight", ["The handover, in eight frames", "A photo story from 11 November 2026.", 9, "tyres"]],
+    ["t2f7", ["Old tyres. New classrooms.", "The Tyres to Furniture launch carousel: the problem, the idea, the process, the partnership and what comes next.", 7, "tyres"]],
+    ["tokunbo", ["The Tokunbo Tyre", "A data story in nine slides: where Nigeria's used tyres come from, and why two of them make one learning station.", 9, "tyres"]],
+  ]);
+  const ctrack = $("ctrack"), crail = $("crail");
+  function showCar(key){
+    const [title, why, n] = CAR.get(key); $("cWhy").textContent = why; ctrack.textContent = "";
+    for (let i = 1; i <= n; i++){ const im = el("img"); im.src = `c/${key}-${i}.jpg`; im.alt = `${title}, slide ${i} of ${n}`; im.loading = "lazy"; ctrack.append(im); }
+    ctrack.scrollLeft = 0; crail._update();
+    document.querySelectorAll("#cstrip .cthumb").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === key)));
+    if (!reduce) ctrack.animate([{transform: "translateX(40px)", opacity: 0}, {transform: "none", opacity: 1}], {duration: 600, easing: "cubic-bezier(.34,1.56,.64,1)"});
+  }
+  function showGroup(g){
+    $("cstrip").textContent = ""; const keys = [...CAR.keys()].filter(k => CAR.get(k)[3] === g);
+    keys.forEach(k => { const b = el("button", "cthumb"), im = el("img"); b.type = "button"; b.dataset.k = k; im.src = `c/${k}-1.jpg`; im.alt = ""; im.loading = "lazy"; b.append(im, el("span", null, CAR.get(k)[0])); b.onclick = () => showCar(k); $("cstrip").append(b); });
+    document.querySelectorAll("#ctabs .tab").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === g))); showCar(keys[0]);
+  }
+  Object.entries(CGROUPS).forEach(([g, t]) => { const b = el("button", "tab", t); b.type = "button"; b.dataset.g = g; b.onclick = () => showGroup(g); $("ctabs").append(b); });
+  showGroup("money");
+
+  // ---------- before and after ----------
+  const ba = $("ba"); $("baR").addEventListener("input", e => ba.style.setProperty("--x", e.target.value + "%"));
+
+  // ---------- film dialog (hall of fame videos) ----------
+  const dlg = $("player"), vid = $("video");
+  document.querySelectorAll(".play[data-src]").forEach(b => b.addEventListener("click", () => { reels.forEach(r => r._stop()); vid.src = b.dataset.src; dlg.showModal(); vid.play().catch(() => {}); }));
+  $("closePlayer").onclick = () => dlg.close();
+  dlg.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src"); vid.load(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  // ---------- Lagos: the light follows the clock there, and the danfo drives to the stop you choose ----------
+  const SKY = ["dawn", "day", "dusk", "night"], NAME = {dawn: "Dawn", day: "Daytime", dusk: "Dusk", night: "Night"};
+  let hr = 12, clock = ""; try { clock = new Intl.DateTimeFormat("en-GB", {timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit"}).format(new Date()); hr = +clock.slice(0, 2); } catch (e) {}
+  const lagosSky = hr < 5 || hr >= 19 ? "night" : hr < 8 ? "dawn" : hr < 17 ? "day" : "dusk";
+  const setSky = k => { $("home").dataset.sky = k; $("skyTxt").textContent = k === lagosSky && clock ? `Lagos, ${clock}` : NAME[k]; $("skyBtn").setAttribute("aria-label", `Scene light: ${NAME[k]}. Change it`); };
+  $("skyBtn").onclick = () => setSky(SKY[(SKY.indexOf($("home").dataset.sky) + 1) % 4]); setSky(lagosSky);
+  const danfo = $("danfo"), stops = [...document.querySelectorAll(".stop")], lane = $("lagos"), dw = [...danfo.querySelectorAll(".wheel")];
+  const drive = el => { const r = el.getBoundingClientRect(), l = lane.getBoundingClientRect(), w = danfo.getBoundingClientRect().width || 110, x = Math.max(6, Math.min(l.width - w - 6, r.left - l.left + r.width / 2 - w / 2));
+    danfo.style.transform = `translateX(${x.toFixed(0)}px)`; dw.forEach(g => g.style.transform = `rotate(${(x / (w * 20 / 320) * 57.3).toFixed(0)}deg)`); };
+  let at = stops[0]; stops.forEach(a => ["pointerenter", "focus"].forEach(t => a.addEventListener(t, () => drive(at = a)))); drive(at); addEventListener("load", () => drive(at)); addEventListener("resize", () => drive(at));
+  document.querySelector(".stops").addEventListener("scroll", () => { const m = lane.getBoundingClientRect().width / 2; at = stops.reduce((p, c) => { const d = e => { const r = e.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - m); }; return d(c) < d(p) ? c : p; }); drive(at); }, {passive: true});
+
+  // ---------- poster wall ----------
+  const shot = $("shot"); document.querySelectorAll(".pst").forEach(b => b.onclick = () => { $("shotI").src = b.dataset.full; $("shotI").alt = b.dataset.t; $("shotT").textContent = `${b.dataset.t}. ${b.dataset.x}`; shot.showModal(); });
+  $("closeShot").onclick = () => shot.close(); shot.addEventListener("click", e => { if (e.target === shot) shot.close(); });
+
+  // ---------- one large Lagos symbol per screen, only where nothing is written or shown ----------
+  const placeOne = sl => {
+    const r = sl.getBoundingClientRect(), hh = sl.id === "home" ? 70 : 64, gap = 18, taken = [...sl.querySelectorAll("h1,h2,h3,h4,p,a,button,img,video,input,.ledger,.chapter-card,.doc,.ex,.svc,.lessons > div,.brief > div,.quote,.lagos,.sun,.screen,.weave,.ba,.about > *,.bus,.hem")]
+      .filter(e => e.offsetParent || e.matches(".bus")).map(e => { const b = e.getBoundingClientRect(); if (!e.matches(".bus")) return b; const x = e.parentElement.getBoundingClientRect().left; return {left: x, right: x + b.width + 24, top: b.top, bottom: b.bottom, width: b.width, height: b.height}; }).filter(b => b.width && b.height).map(b => [b.left - r.left - gap, b.top - r.top - gap, b.right - r.left + gap, b.bottom - r.top + gap]);
+    const free = (x, y, s) => taken.every(b => x + s <= b[0] || x >= b[2] || y + s <= b[1] || y >= b[3]);
+    let best = null; for (let s = Math.min(340, r.width * .5); s >= 90 && !best; s -= 25) for (const x of [r.width - s - 26, r.width * .5 - s / 2, 26]) { for (let y = r.height - s - 30; y >= hh + 14; y -= 20) if (free(x, y, s)) { best = [x, y, s]; break; } if (best) break; }
+    sl.classList.toggle("room", !!best); if (best) ["--bx", "--by", "--bs"].forEach((k, i) => sl.style.setProperty(k, best[i].toFixed(0) + "px")); };
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 900}) : f => setTimeout(f, 60), seen = new Set();
+  if ("IntersectionObserver" in window){ const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen.has(e.target)){ seen.add(e.target); idle(() => placeOne(e.target)); } }), {rootMargin: "30% 0px"}); addEventListener("load", () => document.querySelectorAll(".slide").forEach(x => so.observe(x))); }
+  let pt, pw = innerWidth; addEventListener("resize", () => { if (innerWidth === pw) return; pw = innerWidth; clearTimeout(pt); pt = setTimeout(() => seen.forEach(x => idle(() => placeOne(x))), 200); });
+  const again = e => { const x = e.currentTarget.closest(".slide"); setTimeout(() => idle(() => placeOne(x)), 80); };
+  ["ctabs", "cstrip"].forEach(id => $(id).addEventListener("click", again)); reels.forEach(r => r.addEventListener("click", again));
+
+  // ---------- copy email ----------
+  const copyBtn = $("copy"), mail = $("mail"), copyTxt = copyBtn.querySelector("span");
+  copyBtn.onclick = () => navigator.clipboard.writeText(mail.textContent).then(() => { copyTxt.textContent = "Copied"; setTimeout(() => copyTxt.textContent = "Copy email", 1800); })
+    .catch(() => { const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyTxt.textContent = "Selected: press Ctrl+C"; });
+
+  // ---------- header: active chapter, sliding marker, progress ----------
+  const chips = $("chips"), mark = chips.querySelector(".mark"), links = [...chips.querySelectorAll("a")], prog = $("prog");
+  const moveMark = a => { mark.style.width = a ? a.offsetWidth + "px" : "0px"; mark.style.transform = `translateX(${a ? a.offsetLeft - 4 : 0}px)`; };
+  let active = null;
+  const setActive = id => { const a = links.find(l => l.hash === "#" + id) || null; if (a === active) return; active = a;
+    links.forEach(l => l.classList.toggle("on", l === a)); moveMark(a);
+    if (a) chips.scrollTo({left: a.offsetLeft - chips.clientWidth / 2 + a.offsetWidth / 2, behavior: reduce ? "auto" : "smooth"});
+    const sec = document.getElementById(id); document.documentElement.style.setProperty("--chap", sec?.dataset.chap || "#1B3FA0"); };
+  const chapObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), {rootMargin: "-45% 0px -50% 0px"});
+  document.querySelectorAll("#home,.chap").forEach(s => chapObs.observe(s));
+  addEventListener("resize", () => moveMark(active));
+
+  // page flips and logo drafts advance only while on screen
+  const STEP = ["Early draft", "Refined", "Final logo"];
+  const cyclers = [...document.querySelectorAll("[data-flip],[data-steps]")].map(f => {
+    const imgs = [...f.querySelectorAll("img")], cap = f.querySelector(".pg"), total = +(cap?.dataset.total || 0); let i = 0;
+    return {f, on: false, tick(){ if (imgs.length < 2) return; imgs[i].classList.remove("on"); i = (i + 1) % imgs.length; imgs[i].classList.add("on");
+      if (cap) cap.textContent = total ? `${cap.dataset.word || "Page"} ${imgs[i].dataset.n || i + 1} of ${total}` : STEP[i]; }};
+  });
+
+  if (reduce || !("IntersectionObserver" in window)){ $("still").hidden = true; return; }
+  document.documentElement.classList.add("js");
+  document.querySelectorAll(".slide").forEach(s => s.querySelectorAll("[data-in]").forEach((e, i) => e.style.setProperty("--d", i)));
+  let still = false; const loops = document.querySelectorAll("video[data-autoplay]");
+  setInterval(() => still || cyclers.forEach(c => c.on && !c.f.matches(":hover,:focus-within") && c.tick()), 1900);
+  $("still").onclick = e => { still = !still; e.currentTarget.setAttribute("aria-pressed", String(still)); e.currentTarget.textContent = still ? "Resume motion" : "Pause motion"; document.documentElement.classList.toggle("still", still); loops.forEach(v => still ? v.pause() : v.play().catch(() => {})); };
+  const vis = new IntersectionObserver(es => es.forEach(e => { const c = cyclers.find(x => x.f === e.target); if (c) c.on = e.isIntersecting;
+    if (e.target.tagName === "VIDEO") e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause();
+    if (e.target.matches("[data-reel]") && !e.isIntersecting) e.target._stop(); }), {threshold: .35});
+  cyclers.forEach(c => vis.observe(c.f)); document.querySelectorAll("video[data-autoplay],[data-reel]").forEach(v => vis.observe(v));
+
+  const countUp = n => { const to = +n.dataset.count, t0 = performance.now() + 300;
+    const f = now => { const k = Math.max(0, Math.min(1, (now - t0) / 1100)), e = 1 - Math.pow(1 - k, 3); n.textContent = Math.round(to * e).toLocaleString("en-GB"); if (k < 1) requestAnimationFrame(f); else n.classList.add("bump"); }; requestAnimationFrame(f); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add("in");
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
+    io.unobserve(e.target); }), {threshold: 0, rootMargin: "0px 0px -12% 0px"});
+  document.querySelectorAll(".slide").forEach(s => io.observe(s));
+  // start loading a screen's images about two screens before it arrives, so they are decoded when it animates in
+  const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    e.target.querySelectorAll('img[loading="lazy"]').forEach(im => im.loading = "eager"); near.unobserve(e.target); }), {rootMargin: "90% 0px"});
+  document.querySelectorAll(".slide").forEach(s => near.observe(s));
+
+  // scroll-synced: illustrations drift with the page, the danfo drives in and its wheels turn
+  const arts = [...document.querySelectorAll(".chapter-card .art")], bus = document.querySelector(".bus"), wheels = bus ? [...bus.querySelectorAll(".wheel")] : [], contact = $("contact");
+  let ticking = false;
+  const paint = () => { ticking = false; const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    const pk = max > 0 ? Math.min(1, scrollY / max) : 0; prog.style.transform = `scaleX(${pk})`; $("mini").style.transform = `translateX(${(pk * (innerWidth - 50)).toFixed(0)}px)`;
+    arts.forEach(a => { const r = a.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const k = (r.top + r.height / 2 - vh / 2) / vh;
+      a.style.translate = `0 ${(k * -18).toFixed(1)}px`; a.style.rotate = `${(k * 4).toFixed(2)}deg`; });
+    if (bus){ const r = contact.getBoundingClientRect(), k = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7))), w = bus.getBoundingClientRect().width, x = (1 - k) * -w * 0.9;
+      bus.style.translate = `${x.toFixed(1)}px 0`; wheels.forEach(g => g.style.transform = `rotate(${(x / (w * 20 / 320) * 57.3).toFixed(1)}deg)`); } };
+  addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(paint); } }, {passive: true});
+  paint();
+})();
+</script>
+</body>
+</html>
